@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>年末四国九州山行</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal trip plan, practical and calm
+   IDEA a winter trip read as one elevation profile: summits rise above the horizon, rides hang below it
+   PICTURE the 11-day skyline: every summit at true relative height, ride km as bars, drive days as dashes
+   COLOUR night-sea navy band, snow white, volcanic red for climbs, sea teal for rides, slate for driving
+   TYPE Noto Sans SC 900 display + Noto Sans SC text
+   LAYOUT navy band with title + figures, skyline full width beneath; then day list with hanging dates; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#13202b,#e6edf3);--mute:light-dark(#5a6774,#93a3b3);--line:light-dark(#dfe5ea,#223244);--soft:light-dark(#f3f6f8,#111d2b);--hike:light-dark(#b4372b,#ff7a66);--ride:light-dark(#0e7a86,#4fd0dc);--drive:light-dark(#6b7886,#8a99a8);--warn:light-dark(#9a5a00,#ffbf5c);--warnbg:light-dark(#fff4e0,#2a2010);--night:#0e1b2c;--snow:#f4f8fb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Hiragino Sans",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--night);color:#e9f0f6;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.sub{color:#a9bccd;margin:10px 0 0;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(4,auto);gap:8px 28px}
+.figs b{display:block;font-size:30px;font-weight:900;line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:#a9bccd}
+.scroll{overflow-x:auto}
+.sky{position:relative;height:330px;min-width:680px;margin-top:20px}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky text{font-family:inherit;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#a9bccd;padding:4px 0 18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.decision{background:var(--warnbg);border-left:4px solid var(--warn);padding:14px 18px;border-radius:4px;margin:0}
+.decision b{color:var(--warn)}
+h2{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.2;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 20px}
+.days{list-style:none;padding:0;margin:0}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr) 200px;gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.when b{font-size:24px;font-weight:900;display:block;line-height:1.1;white-space:nowrap}
+.when span{font-size:13px;color:var(--mute)}
+.what h3{font-size:18px;margin:0 0 4px;font-weight:700}
+.what p{margin:0;color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:1px 8px;border-radius:3px;margin-right:6px;color:#fff;vertical-align:2px}
+.t-hike{background:var(--hike)}.t-ride{background:var(--ride)}.t-drive{background:var(--drive)}.t-spare{background:var(--warn)}
+:root[data-theme=dark] .tag,:root:not([data-theme=light]) .tag{color:light-dark(#fff,#0b1420)}
+.judge{margin-top:8px;font-size:14px;background:var(--soft);padding:8px 12px;border-radius:4px}
+.judge b{color:var(--warn)}
+.night{font-size:14px;color:var(--mute)}
+.night b{display:block;color:var(--ink);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--mute)}
+td.n{white-space:nowrap}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{padding:9px 0 9px 32px;border-bottom:1px solid var(--line);position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border:2px solid var(--mute);border-radius:3px}
+.chk li.done{color:var(--mute);text-decoration:line-through}
+.chk li.done::before{background:var(--ride);border-color:var(--ride)}
+.q{color:var(--warn);font-weight:700;white-space:nowrap}
+.alts p{margin:6px 0}
+.todo li{margin-bottom:8px}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:80px minmax(0,1fr)}.night{grid-column:2}.figs{grid-template-columns:repeat(2,auto)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}.day{grid-template-columns:minmax(0,1fr)}.night{grid-column:1}.when b{display:inline;margin-right:8px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>2026 年末<br>四国・九州 登山＋骑行</h1>
+        <p class="sub">12/24（四）晚 从千叶出发 → 1/3（日）回家 · 马自达 CX-60 · Canyon Ultimate CFR</p>
+      </div>
+      <div class="figs">
+        <div><b>6 座</b><span>百名山</span></div>
+        <div><b>约300 km</b><span>骑行</span></div>
+        <div><b>约3,000 km</b><span>驾驶</span></div>
+        <div><b>10 天</b><span>＋出发当晚</span></div>
+      </div>
+    </div>
+    <div class="scroll"><div class="sky" id="sky"></div></div>
+    <div class="legend"><span><i style="background:#ff7a66"></i>登山（山的高度按实际比例）</span><span><i style="background:#4fd0dc"></i>骑行距离</span><span><i style="background:#8a99a8"></i>长途驾驶</span><span>「看路况」＝ 夏胎，当天早上再决定</span></div>
+  </div>
+</header>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="decision"><b>轮胎：夏胎出发，不带防滑链。</b>海拔高的登山口和山路到当天早上看路况再决定，上不去就改成观光、坐公共交通或租车。遇到「冬用タイヤ規制」或「チェーン規制」，只能等解除或绕路。大山取消。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>每日行程</h2>
+    <p class="lede">九州日出约 7:15、日落约 17:20。高原上骑行：10:00 以后出发，16:30 前下到低处。</p>
+    <ol class="days" id="days"></ol>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap grid2">
+    <div>
+      <h2>阿苏外轮山＋草千里环线</h2>
+      <p class="lede">这次取消，留作 12/30 的雨天替代 · 道の駅阿蘇 起终点 · 基础版约 100 km / +2,300 m · 10:00 出发，16:30 前回到阿苏站</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>#</th><th>途经点</th><th>区间</th><th>说明</th></tr></thead>
+        <tbody id="aso"></tbody>
+      </table></div>
+    </div>
+    <div class="alts">
+      <h2>备选与其他路线</h2>
+      <p><b>备选 A（吉田線封闭）</b>：8 → 国道325 → 新阿蘇大橋 → 立野 → 国道57 → 赤水 → 赤水線上草千里 → 坊中線下。多约 10 km。</p>
+      <p><b>备选 B（草千里结冰封路）</b>：跳过 9、10，从南阿苏走平路回阿苏站。约 85 km / +1,600 m。</p>
+      <p><b>加长版</b>：8 与 9 之间加 南阿蘇 → 高森 → 白水 往返，约 130 km / +2,600 m，冬季不建议再多。</p>
+      <p style="margin-top:18px"><b>しまなみ海道（D1）✅ GPX 已生成</b></p>
+      <p>A 往返尾道 140.4 km / +约 800 m；B 瀬戸田折返 83.5 km / +约 610 m。补给：よしうみ 6 km、伯方 24 km、多々羅 33 km、瀬戸田 42 km。冬季西北风，桥上侧风大。</p>
+      <p style="margin-top:18px"><b>佐田岬半岛（D3）✅ GPX 已生成</b></p>
+      <p>三崎港 → 灯台停车场往返 → 国道197メロディーライン → 道の駅伊方きらら館往返，76.4 km / +约 1,600 m。连续起伏，隧道要开尾灯。15:30 前回到三崎港。</p>
+      <p style="margin-top:18px"><b>待细化</b></p>
+      <ul class="todo">
+                <li>角島大橋＋秋吉台（D9）：道の駅北浦街道ほうほく 起终点，约 100 km / +1,200 m</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div>
+      <h2>规制与路况</h2>
+      <p class="lede">截至 2026-12-04 · 标「要确认」的出发前一周再查</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>项目</th><th>状况</th><th>对策</th></tr></thead>
+        <tbody id="reg"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>出发前清单</h2>
+      <p class="lede">今天 12/4，距出发 20 天</p>
+      <ul class="chk" id="chk"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>注意事项</h2>
+    <ul class="todo">
+      <li><b>每天只做一种活动</b>：要么爬山，要么骑车，不用在一天里换装备。</li>
+      <li><b>没有备用日</b>：12/27 的早班船满了，改坐 19:30 那班，九州行程整体往后推一天。哪天天气不好，就当天换成替代方案，不再往后挪。</li>
+      <li><b>D1 强度</b>：前一晚开了一夜车，默认骑到瀬戸田折返（84 km）。</li>
+      <li><b>九州道 人吉〜えびの</b>：D6→D7 会经过，冬天容易出规制（要确认）。被封就走宫崎方向，或者把雾岛和别的日子互换。</li>
+      <li><b>年末补给</b>：12/29–1/3 道の駅和商店可能缩短营业或关门，补给按全部关门来准备。</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band foot"><div class="wrap">根据 kyushu-shikoku-trip-plan.md 整理，2026-12-04。时间、距离都是估算；标「要确认」的规制信息尚未核实。</div></footer>
+
+<script>
+{
+const D=[
+ {d:"出发",dt:"12/24",wk:"四 晚",k:"drive",km:800,lab:"800 km",t:"开车 习志野 → 今治",b:"下班后约 19 点出发，新东名 → 新名神 → 明石海峡 → 高松道 → 今治，约 800 km。中途在 SA 睡 1–2 小时。",n:"车上"},
+ {d:"D1",dt:"12/25",wk:"五",k:"ride",km:140,lab:"84–140 km",t:"しまなみ海道",b:"8:30 从サンライズ糸山出发。默认骑到瀬戸田折返（84 km / +610 m），状态好就往返尾道（140 km / +800 m）。向岛到尾道坐渡船。",n:"西条（石鎚缆车停车场附近）"},
+ {d:"D2",dt:"12/26",wk:"六",k:"hike",alt:1982,name:"石鎚山",t:"石鎚山 1,982 m",b:"石鎚登山ロープウェイ → 成就社 → 夜明峠 → 二ノ鎖 → 弥山（天狗岳看情况），往返约 6 小时。冬天不爬锁链，走绕行道。停车：京屋旅館（700 日元）。",n:"开到佐田岬三崎港（约 2.5 小时）"},
+ {d:"D3",dt:"12/27",wk:"日",k:"ride",km:76,lab:"76 km",t:"佐田岬半岛骑行 → 夜船去九州",b:"10:00 从三崎港出发：佐田岬灯台停车场往返，再沿国道197メロディーライン到道の駅伊方きらら館往返，76 km / +1,600 m。灯台要从停车场步行约 1.8 km。19:30 九四フェリー（已预约）→ 20:40 到佐賀関 → 开约 1.5 小时到竹田一带。",n:"竹田附近（车上）"},
+ {d:"D4",dt:"12/28",wk:"一",k:"hike",alt:1756,name:"祖母山",road:1,t:"祖母山 1,756 m",b:"竹田 → 北谷登山口 → 国観峠 → 祖母山，往返约 4.5 小时。",j:"北谷林道（约 1,100 m）结冰 → 改走神原登山口，或在竹田、冈城观光",n:"九重长者原"},
+ {d:"D5",dt:"12/29",wk:"二",k:"hike",alt:1791,name:"九重山",road:1,t:"九重山 久住山 1,787 m / 中岳 1,791 m",b:"牧ノ戸峠停车 → 沓掛山 → 久住分れ → 久住山 → 御池 → 中岳 → 原路返回，约 5–6 小时。下午开车走やまなみハイウェイ。",j:"牧ノ戸峠（约 1,330 m）进不去 → 从长者原步行上山，或租雪地胎的车",n:"阿苏"},
+ {d:"D6",dt:"12/30",wk:"三",k:"hike",alt:1592,name:"阿苏高岳",road:1,t:"阿苏高岳 1,592 m",b:"仙酔峡 → 仙酔尾根 → 高岳，往返约 4.5 小时（要带冰爪）。不能往中岳方向走。只爬山，不骑车。",j:"山上条件不好 → 改骑阿苏外轮山环线的低处版（约 85 km）",n:"开到雾岛（约 3 小时）"},
+ {d:"D7",dt:"12/31",wk:"四",k:"hike",alt:1700,name:"韩国岳",road:1,t:"雾岛山 韩国岳 1,700 m",b:"从えびの高原上韩国岳，往返约 3 小时（规制允许的话再加高千穂峰）。要从えびのIC（北侧）上去。下午开到鹿儿岛。",j:"えびの高原（约 1,200 m）进不去 → 在鹿儿岛市区观光，或提前去指宿",n:"指宿"},
+ {d:"D8",dt:"1/1",wk:"五",k:"hike",alt:924,name:"开闻岳",t:"开闻岳 924 m 看新年日出",b:"4 点左右从 2 合目开爬，在山顶看日出（约 7:15）。只爬山，下山后慢慢往北开。",n:"关门附近（约 5 小时）"},
+ {d:"D9",dt:"1/2",wk:"六",k:"ride",km:100,lab:"100 km",t:"角島大橋＋秋吉台",b:"从道の駅北浦街道ほうほく出发，约 100 km / +1,200 m。13 点左右骑完，往东开。",n:"冈山或神户附近"},
+ {d:"D10",dt:"1/3",wk:"日",k:"drive",km:650,lab:"650 km",t:"开车回家",b:"约 650 km，正赶上 U-turn 返程高峰，早上 6 点前出发。新名神铃鹿一带有规制时，绕名阪国道或者等一等。",n:"到家"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tagOf=x=>{let t="";if(x.k==="drive")t+='<span class="tag t-drive">开车</span>';if(x.alt)t+='<span class="tag t-hike">登山</span>';if(x.km&&x.k!=="drive")t+='<span class="tag t-ride">骑行</span>';if(x.spare)t+='<span class="tag t-spare">备用</span>';return t};
+document.getElementById("days").innerHTML=D.map(x=>`<li class="day"><div class="when"><b>${esc(x.dt)}</b><span>${esc(x.d)} · 周${esc(x.wk)}</span></div><div class="what"><h3>${tagOf(x)}${esc(x.t)}</h3><p>${esc(x.b)}</p>${x.j?`<div class="judge"><b>看路况</b>：${esc(x.j)}</div>`:""}</div><div class="night"><b>晚上</b>${esc(x.n)}</div></li>`).join("");
+
+const A=[["1","道の駅阿蘇","—","出发"],["2","内牧温泉 → 国道212","约 8 km","平路热身"],["3","大観峰 936 m","约 7 km / +460 m","第一个爬坡，有小卖部"],["4","ミルクロード 西行","约 20 km","北外轮山起伏，背阴处结冰"],["5","かぶと岩展望所","—","拍照点"],["6","下到道の駅大津","约 12 km / −600 m","补给"],["7","西原村 → グリーンロード南阿蘇","约 20 km / +550 m","有 10% 以上陡坡；不走俵山隧道"],["8","道の駅あそ望の郷くぎの","约 8 km","补给（年末营业要确认）"],["9","阿蘇吉田線 → 草千里 约 1,140 m","约 12 km / +700 m","最大的爬坡"],["10","坊中線下降 → 阿苏站","约 12 km / −670 m","终点，下坡很冷"]];
+document.getElementById("aso").innerHTML=A.map(r=>`<tr><td data-l="#">${r[0]}</td><td data-l="途经点">${esc(r[1])}</td><td data-l="区间" class="n">${esc(r[2])}</td><td data-l="说明">${esc(r[3])}</td></tr>`).join("");
+
+const R=[["剣山","冬季見ノ越周边封闭","不去"],["石鎚山","石鎚スカイライン 12/1–3/31 封闭","走西条那边的缆车 → 成就社"],["阿苏山","噴火警戒レベル2（截至 2026/10），火口周边约 1 km 禁止进入","仙酔峡 → 高岳，不往中岳走 <span class='q'>要确认</span>"],["阿苏中岳火口","直升机事故后加强规制，阿蘇山公園道路封闭","不去火口"],["熊本地震 2026/7/28","九州道 8/14 已恢复，部分县道受影响","阿苏一带路况 <span class='q'>要确认</span>"],["阿蘇吉田線","据报道封闭到 12/13，月底能不能通未定","备好赤水線版 <span class='q'>要确认</span>"],["雾岛山","新燃岳 2025 年曾为レベル3，2026 年最新状态未知","<span class='q'>要确认</span>"],["えびの高原 县道1号","2025 年只在周六日开放（雾岛温泉那一侧）","从えびのIC 北侧上去"],["高速冬季规制","夏胎、无链","每天早上查 JARTIC / NEXCO"]];
+document.getElementById("reg").innerHTML=R.map(r=>`<tr><td data-l="项目"><b>${esc(r[0])}</b></td><td data-l="状况">${esc(r[1])}</td><td data-l="对策">${r[2]}</td></tr>`).join("");
+
+const C=[[1,"轮胎方案：夏胎出发，不带链，到现地判断"],[1,"预约国道九四フェリー 三崎 → 佐賀関 12/27 19:30（带车）"],[0,"确认石鎚登山ロープウェイ冬季时刻表"],[0,"（可选）在熊本或阿苏附近预约雪地胎租车，选能免费取消的"],[0,"出发前一周：阿苏火山规制、仙酔峡路线是否开放"],[0,"出发前一周：雾岛新燃岳警戒级别和登山道规制"],[0,"熊本县道：阿蘇吉田線、赤水線、坊中線"],[0,"祖母山北谷林道、牧ノ戸峠路况"],[0,"出发前三天起每天：JARTIC / NEXCO 冬季规制"],[0,"Garmin Connect 建好骑行课程（阿苏两条）"]];
+document.getElementById("chk").innerHTML=C.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("");
+
+const s=document.getElementById("sky");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,L=8,Rm=8,top=42,hz=Math.round(H*0.66),bot=H-26;
+ const cw=(W-L-Rm)/D.length,mH=hz-top,rH=bot-hz-14;
+ let g=`<line x1="0" x2="${W}" y1="${hz}" y2="${hz}" stroke="#3a4d63" stroke-width="1"/>`;
+ [1000,2000].forEach(a=>{const y=hz-a/2000*mH;g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#22344a" stroke-dasharray="2 5"/><text x="${W-4}" y="${y-4}" text-anchor="end" fill="#6f859b">${a} m</text>`});
+ D.forEach((x,i)=>{
+  const cx=L+cw*i+cw/2;
+  if(x.alt){
+   const h=x.alt/2000*mH,bw=Math.min(cw*0.96,h*1.5),py=hz-h;
+   const lx=cx-bw/2,rx=cx+bw/2,sc=0.24;
+   g+=`<polygon points="${lx},${hz} ${cx},${py} ${rx},${hz}" fill="#c4473a"/>`;
+   g+=`<polygon points="${cx},${py} ${rx},${hz} ${cx+bw*0.08},${hz}" fill="#8e2d25"/>`;
+   g+=`<polygon points="${cx-bw/2*sc},${py+h*sc} ${cx},${py} ${cx+bw/2*sc},${py+h*sc} ${cx+bw*0.04},${py+h*sc*0.8} ${cx-bw*0.03},${py+h*sc*1.05}" fill="#f4f8fb"/>`;
+   g+=`<text x="${cx}" y="${py-20}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.name}</text><text x="${cx}" y="${py-5}" text-anchor="middle" fill="#a9bccd">${x.alt.toLocaleString()}</text>`;
+   if(x.road)g+=`<text x="${cx}" y="${hz-6}" text-anchor="middle" fill="#ffbf5c" style="font-size:12px;stroke:#0e1b2c">看路况</text>`;
+  }
+  if(x.k==="drive"){
+   g+=`<line x1="${cx-cw*0.4}" x2="${cx+cw*0.4}" y1="${hz+16}" y2="${hz+16}" stroke="#8a99a8" stroke-width="3" stroke-dasharray="6 5"/><text x="${cx}" y="${hz+38}" text-anchor="middle" fill="#a9bccd">${x.lab}</text><text x="${cx}" y="${hz+56}" text-anchor="middle" fill="#6f859b">驾驶</text>`;
+  }else if(x.km){
+   const bh=Math.max(8,x.km/150*rH),bw=Math.min(cw*0.5,34);
+   g+=`<rect x="${cx-bw/2}" y="${hz+6}" width="${bw}" height="${bh}" rx="2" fill="#4fd0dc"/><text x="${cx}" y="${hz+6+bh+15}" text-anchor="middle" fill="#cfe9ee">${x.lab||x.km+" km"}</text>`;
+   if(!x.alt){const nm={D1:"しまなみ",D3:"佐田岬",D9:"角岛"}[x.d];g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${nm}</text>`}
+  }
+  g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.dt}</text>`;
+ });
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
