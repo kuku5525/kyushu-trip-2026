@@ -30,6 +30,7 @@ h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacin
 .figs span{font-size:13px;color:#a9bccd}
 .scroll{overflow-x:auto}
 .sky{position:relative;height:330px;min-width:680px;margin-top:20px}
+.sky.v{min-width:0;margin-top:16px}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
 .sky text{font-family:inherit;font-size:13px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#a9bccd;padding:4px 0 18px}
@@ -68,8 +69,6 @@ td.n{white-space:nowrap}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:80px minmax(0,1fr)}.night{grid-column:2}.figs{grid-template-columns:repeat(2,auto)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}.day{grid-template-columns:minmax(0,1fr)}.night{grid-column:1}.when b{display:inline;margin-right:8px}}
 </style>
-</head>
-<body>
 
 <header class="band hero">
   <div class="wrap">
@@ -193,7 +192,41 @@ const C=[[1,"轮胎方案：夏胎出发，不带链，到现地判断"],[1,"尾
 document.getElementById("chk").innerHTML=C.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("");
 
 const s=document.getElementById("sky");
+const nm={D1:"しまなみ",D2:"やまなみ",D5:"阿蘇イチ",D9:"角島"};
+const drawV=W=>{
+ const rh=58,H=D.length*rh+6;s.style.height=H+"px";
+ const x0=70,gx=x0+6,gw=W-gx-4;
+ let g="";
+ D.forEach((x,i)=>{
+  const y=i*rh+3,my=y+rh/2;
+  g+=`<line x1="0" x2="${W}" y1="${y+rh}" y2="${y+rh}" stroke="#22344a"/>`;
+  g+=`<text x="0" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:16px">${x.dt}</text><text x="0" y="${my+15}" fill="#6f859b" style="font-size:12px">${x.d} · ${x.wk}</text>`;
+  if(x.alt){
+   const h=x.alt/1800*(rh-12),bw=h*1.7,base=y+rh-5,py=base-h,cx=gx+bw/2;
+   g+=`<polygon points="${gx},${base} ${cx},${py} ${gx+bw},${base}" fill="#c4473a"/><polygon points="${cx},${py} ${gx+bw},${base} ${cx+bw*0.08},${base}" fill="#8e2d25"/><polygon points="${cx-bw*0.12},${py+h*0.24} ${cx},${py} ${cx+bw*0.12},${py+h*0.24}" fill="#f4f8fb"/>`;
+   const tx=gx+Math.max(bw,40)+12;
+   g+=`<text x="${tx}" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:15px">${x.name}</text><text x="${tx}" y="${my+15}" fill="#a9bccd" style="font-size:13px">${x.alt.toLocaleString()} m${x.road?' · <tspan fill="#ffbf5c">看路况</tspan>':''}</text>`;
+  }else if(x.k==="drive"){
+   g+=`<line x1="${gx}" x2="${gx+44}" y1="${my}" y2="${my}" stroke="#8a99a8" stroke-width="3" stroke-dasharray="6 5"/><text x="${gx+56}" y="${my+5}" fill="#a9bccd" style="font-size:14px">驾驶 ${x.lab}</text>`;
+  }else if(x.km){
+   const bl=Math.max(10,x.km/150*Math.min(gw*0.55,200));
+   g+=`<rect x="${gx}" y="${my-9}" width="${bl}" height="18" rx="2" fill="#4fd0dc"/><text x="${gx+bl+10}" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:15px">${nm[x.d]||""}</text><text x="${gx+bl+10}" y="${my+15}" fill="#cfe9ee" style="font-size:13px">${x.lab}${x.road?' · <tspan fill="#ffbf5c">看路况</tspan>':''}</text>`;
+  }else if(x.spare){
+   g+=`<text x="${gx}" y="${my+5}" fill="#ffbf5c" font-weight="700" style="font-size:15px">${x.sl||"备用日"}</text>`;
+  }
+ });
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+};
+let lastW=0;
 const draw=()=>{
+ const W=s.clientWidth;if(!W)return;
+ const v=s.parentElement.clientWidth<640;
+ s.classList.toggle("v",v);
+ if(v){if(W!==lastW||!s.firstChild){lastW=W;drawV(W)}return}
+ s.style.height="";lastW=W;
+ drawH();
+};
+const drawH=()=>{
  const W=s.clientWidth,H=s.clientHeight,L=8,Rm=8,top=42,hz=Math.round(H*0.66),bot=H-26;
  const cw=(W-L-Rm)/D.length,mH=hz-top,rH=bot-hz-14;
  let g=`<line x1="0" x2="${W}" y1="${hz}" y2="${hz}" stroke="#3a4d63" stroke-width="1"/>`;
@@ -214,7 +247,7 @@ const draw=()=>{
   }else if(x.km){
    const bh=Math.max(8,x.km/150*rH),bw=Math.min(cw*0.5,34);
    g+=`<rect x="${cx-bw/2}" y="${hz+6}" width="${bw}" height="${bh}" rx="2" fill="#4fd0dc"/><text x="${cx}" y="${hz+6+bh+15}" text-anchor="middle" fill="#cfe9ee">${x.lab||x.km+" km"}</text>`;
-   if(!x.alt){const nm={D1:"しまなみ",D2:"やまなみ",D5:"阿蘇イチ",D9:"角島"}[x.d];g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${nm}</text>`}
+   if(!x.alt){g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${nm[x.d]||""}</text>`}
   }
   if(x.spare)g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#ffbf5c" font-weight="700">${x.sl||"备用日"}</text>`;
   g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.dt}</text>`;
@@ -222,6 +255,9 @@ const draw=()=>{
  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+);
 }
 </script>
 </body>
