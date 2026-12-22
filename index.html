@@ -29,7 +29,7 @@ h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacin
 .figs b{display:block;font-size:30px;font-weight:900;line-height:1.1;white-space:nowrap}
 .figs span{font-size:13px;color:#a9bccd}
 .scroll{overflow-x:auto}
-.sky{position:relative;height:330px;min-width:680px;margin-top:20px}
+.sky{position:relative;height:330px;min-width:900px;margin-top:20px}
 .sky.v{min-width:0;margin-top:16px}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
 .sky text{font-family:inherit;font-size:13px}
@@ -50,6 +50,7 @@ h2{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.2;margin:0
 :root[data-theme=dark] .tag,:root:not([data-theme=light]) .tag{color:light-dark(#fff,#0b1420)}
 .judge{margin-top:8px;font-size:14px;background:var(--soft);padding:8px 12px;border-radius:4px}
 .judge b{color:var(--warn)}
+.tbd .when b,.tbd .what h3,.tbd .what p{color:var(--mute)}
 .what .wx{font-size:14px;color:var(--mute);margin-bottom:6px}
 .wx b{color:var(--ink);margin-right:8px}
 .night{font-size:14px;color:var(--mute)}
@@ -95,7 +96,7 @@ td.n{white-space:nowrap}
 <section class="band">
   <div class="wrap">
     <h2>每日行程</h2>
-    <p class="lede">12/24–12/30 已定，12/31 以后看天气再定；途中也会根据天气随时调整。天气是 tenki.jp 12/22 17:00 发布的市区预报（最高/最低气温），山上的气温是按海拔估算的。</p>
+    <p class="lede">12/24–12/30 已定，12/31 以后未定，下面写的是目前的首选，看天气再定；途中也会根据天气随时调整。天气是 tenki.jp 12/22 17:00 发布的市区预报（最高/最低气温），山上的气温是按海拔估算的。</p>
     <ol class="days" id="days"></ol>
   </div>
 </section>
@@ -184,12 +185,12 @@ const D=[
  {"d": "D5", "dt": "12/29", "wk": "二", "k": "ride", "km": 120, "lab": "120 km", "nm": "阿蘇いち", "road": 1, "t": "阿蘇いち", "w": "阿蘇 6/1°C，上午阴，下午多云有时晴，西风 3–5m/s", "b": "10:00 从阿蘇駅前出发（车停道の駅 阿蘇），120 km / +2,355 m，约 7 小时，17:00 前回来（日落 17:18）。草千里、山上広場、根子岳、ミルクロード、大観峰；下吉田線途中（约 25 km）打卡池の窪園地，约 35.5 km 处打卡南阿蘇鉄道 見晴台駅，约 42.8 km 处（高森）打卡上色見熊野座神社。", "j": "草千里结冰或封路 → 只骑北侧约 60 km；吉田線封闭 → 约 90 km；预报变差 → 和 12/30 对调", "n": "道の駅 阿蘇（车上）", "c": [[0, "前一晚看最新预报，决定要不要和爬山对调"], [0, "熊本県道：阿蘇吉田線、赤水線、坊中線是否通行"], [0, "14:30 还没到宮地（63 km）→ 走国道57 直接回阿蘇駅"], [0, "15:30 还没到大観峰 → 直接下山，天黑会结冰"], [0, "带前后灯、防风外套、厚手套"]]},
  {"d": "D6", "dt": "12/30", "wk": "三", "k": "hike", "alt": 1592, "name": "阿蘇高岳", "road": 1, "t": "阿蘇山（高岳 1,592 m）", "w": "阿蘇 5/0°C，白天阴，降水 30–40%、0mm，西风 2–5m/s；山顶估算约 -7 到 -2°C", "b": "坐 9:40 的巴士从阿蘇駅前上山（单程 1,000 日元），10:15 到阿蘇山上ターミナル。皿山迂回ルート → 南岳 → 中岳 → 高岳 → 高岳東峰 → 原路返回，10.6 km / +705 m，计划 3 小时 15 分（不含休息）。下山坐 13:50 或 14:25 的巴士，末班 16:30。", "j": "巴士因结冰停运 → 不上山，或改到 12/31。12/29 晚上确认山上不结冰，才考虑凌晨 4:30 自己开车上去", "n": "待定（看 12/31 去哪里）", "c": [[0, "12/27 晚上起，看 tenki.jp 阿蘇山页面 1600m 的气温和风速：超过 15m/s 就不去"], [0, "前一天查 aso-volcano.jp 的火口规制（现在是警戒级别 2，砂千里禁止进入）"], [0, "带冰爪、防风外套"], [0, "回程巴士：11:05、11:55、12:40、13:15、13:50、14:25、14:50、15:40、16:30"]]}
 ];
-// 备份：12/31 以后的暂定行程，不显示在网页上。确定后把条目移到上面的 D 里。
-const BACKUP_TENTATIVE=[
- {"d": "D7", "dt": "12/31", "wk": "四", "k": "ride", "km": 70, "lab": "70 km", "nm": "雲仙", "road": 1, "t": "【暂定】雲仙 ＋ 島原半島 → 由布院方向", "w": "島原 9/3°C，晴时多云，西北风 3–4m/s；雲仙市风 5–7m/s", "b": "早上从熊本港坐船到島原（熊本フェリー，12/26–1/3 预约有名额限制），10 点左右骑雲仙＋島原半島，70 km / +1,247 m，最高 915 m，约 5 小时。骑完往由布院方向开约 3 小时。", "j": "12/30 晚上决定：雲仙结冰 → 不坐船，改骑天草五橋（全程 167 km / +1,102 m，骑到一半折返）", "n": "大分道沿途低处，如玖珠（车上）", "c": [[0, "熊本フェリー 预约和取消规则"]]},
- {"d": "D8", "dt": "1/1", "wk": "五", "k": "hike", "alt": 1583, "name": "由布岳", "road": 1, "t": "【暂定】由布岳 1,583 m", "w": "由布市 9/1°C，上午晴，下午多云有时晴，西风 3–4m/s", "b": "9–10 点从正面登山口（约 780 m）开爬，下山后泡温泉。", "j": "山路结冰 → 不去；天草转晴 → 改骑天草西海岸（95 km / +993 m），从口之津坐船到鬼池", "n": "由布院或別府（车上）", "c": []},
- {"d": "D9", "dt": "1/2", "wk": "六", "k": "drive", "km": 430, "lab": "约430 km", "t": "【暂定】回程 由布院 → 吉備SA", "w": "由布市 10/0°C，晴时多云", "b": "往回开到山陽道 吉備SA（上り）。", "n": "山陽道 吉備SA（上り，车上）", "c": []},
- {"d": "D10", "dt": "1/3", "wk": "日", "k": "drive", "km": 650, "lab": "650 km", "t": "【暂定】开车回家", "w": "未查", "b": "约 650 km，正赶上返程高峰，早上 6 点前出发。", "n": "到家", "c": []}
+// 12/31 以后的行程，在网页上显示为「未定」。确定后把条目移到上面的 D 里。
+const TBD=[
+ {"d": "D7", "dt": "12/31", "wk": "四", "k": "ride", "km": 70, "lab": "70 km", "nm": "雲仙", "road": 1, "t": "雲仙 ＋ 島原半島 → 由布院方向", "w": "島原 9/3°C，晴时多云，西北风 3–4m/s；雲仙市风 5–7m/s", "b": "早上从熊本港坐船到島原（熊本フェリー，12/26–1/3 预约有名额限制），10 点左右骑雲仙＋島原半島，70 km / +1,247 m，最高 915 m，约 5 小时。骑完往由布院方向开约 3 小时。", "j": "12/30 晚上决定：雲仙结冰 → 不坐船，改骑天草五橋（全程 167 km / +1,102 m，骑到一半折返）", "n": "大分道沿途低处，如玖珠（车上）", "c": [[0, "熊本フェリー 预约和取消规则"]]},
+ {"d": "D8", "dt": "1/1", "wk": "五", "k": "hike", "alt": 1583, "name": "由布岳", "road": 1, "t": "由布岳 1,583 m", "w": "由布市 9/1°C，上午晴，下午多云有时晴，西风 3–4m/s", "b": "9–10 点从正面登山口（约 780 m）开爬，下山后泡温泉。", "j": "山路结冰 → 不去；天草转晴 → 改骑天草西海岸（95 km / +993 m），从口之津坐船到鬼池", "n": "由布院或別府（车上）", "c": []},
+ {"d": "D9", "dt": "1/2", "wk": "六", "k": "drive", "km": 430, "lab": "约430 km", "t": "回程 由布院 → 吉備SA", "w": "由布市 10/0°C，晴时多云", "b": "往回开到山陽道 吉備SA（上り）。", "n": "山陽道 吉備SA（上り，车上）", "c": []},
+ {"d": "D10", "dt": "1/3", "wk": "日", "k": "drive", "km": 650, "lab": "650 km", "t": "开车回家", "w": "未查", "b": "约 650 km，正赶上返程高峰，早上 6 点前出发。", "n": "到家", "c": []}
 ];
 // 备份：12/18 版的 12/31–1/3 行程，不显示在网页上。
 const BACKUP_1218=[
@@ -198,9 +199,10 @@ const BACKUP_1218=[
  {d:"D9",c:[[0, "8:00 前从島原出发"], [0, "打卡：島原城、諫早湾干拓堤防道路"]],dt:"1/2",wk:"六",k:"drive",km:650,lab:"650 km",t:"回程 島原 → 岡山",b:"不坐船，开车回去：島原 → R251沿有明海北上 → 諫早 → 長崎道 諫早IC → 鳥栖JCT → 九州道 → 関門橋 → 山陽道，约650km、纯开车约8–9小时，早上8点前出发。顺路打卡：島原城（早上，9:00开门，城下有武家屋敷和「鯉の泳ぐまち」）→ 諫早湾干拓堤防道路（雲仙市吾妻到諫早市高来，横跨海湾约7km的笔直堤防路，开车经过就行）。正月初诣人多，太宰府天満宮这类大神社不去。傍晚在岡山市区泡温泉。",n:"山陽道 吉備SA（上り，车上）；有余力推到新名神 宝塚北SA"},
  {d:"D10",c:[[0, "6:00 前出发；查新名神鈴鹿一带规制"]],dt:"1/3",wk:"日",k:"drive",km:650,lab:"650 km",t:"开车回家",b:"约 650 km，正赶上 U-turn 返程高峰，早上 6 点前出发。新名神鈴鹿一带有规制时，绕名阪国道或者等一等。",n:"到家"}
 ];
+D.push(...TBD.map(x=>({...x,tbd:1})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tagOf=x=>{let t="";if(x.k==="drive")t+='<span class="tag t-drive">开车</span>';if(x.alt)t+='<span class="tag t-hike">登山</span>';if(x.km&&x.k!=="drive")t+='<span class="tag t-ride">骑行</span>';if(x.spare)t+='<span class="tag t-spare">备用</span>';return t};
-document.getElementById("days").innerHTML=D.map(x=>`<li class="day"><div class="when"><b>${esc(x.dt)}</b><span>${esc(x.d)} · 周${esc(x.wk)}</span></div><div class="what"><h3>${tagOf(x)}${esc(x.t)}</h3>${x.w?`<p class="wx"><b>天气</b>${esc(x.w)}</p>`:""}<p>${esc(x.b)}</p>${x.j?`<div class="judge"><b>看路况</b>：${esc(x.j)}</div>`:""}${x.c?`<ul class="chk">${x.c.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("")}</ul>`:""}</div><div class="night"><b>晚上</b>${esc(x.n)}</div></li>`).join("");
+const tagOf=x=>{let t=x.tbd?'<span class="tag t-spare">未定</span>':"";if(x.k==="drive")t+='<span class="tag t-drive">开车</span>';if(x.alt)t+='<span class="tag t-hike">登山</span>';if(x.km&&x.k!=="drive")t+='<span class="tag t-ride">骑行</span>';if(x.spare)t+='<span class="tag t-spare">备用</span>';return t};
+document.getElementById("days").innerHTML=D.map(x=>`<li class="day${x.tbd?" tbd":""}"><div class="when"><b>${esc(x.dt)}</b><span>${esc(x.d)} · 周${esc(x.wk)}</span></div><div class="what"><h3>${tagOf(x)}${esc(x.t)}</h3>${x.w?`<p class="wx"><b>天气</b>${esc(x.w)}</p>`:""}<p>${esc(x.b)}</p>${x.j?`<div class="judge"><b>看路况</b>：${esc(x.j)}</div>`:""}${x.c?`<ul class="chk">${x.c.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("")}</ul>`:""}</div><div class="night"><b>晚上</b>${esc(x.n)}</div></li>`).join("");
 
 const s=document.getElementById("sky");
 const drawV=W=>{
@@ -209,8 +211,9 @@ const drawV=W=>{
  let g="";
  D.forEach((x,i)=>{
   const y=i*rh+3,my=y+rh/2;
+  g+=x.tbd?'<g opacity=".6">':"<g>";
   g+=`<line x1="0" x2="${W}" y1="${y+rh}" y2="${y+rh}" stroke="#22344a"/>`;
-  g+=`<text x="0" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:16px">${x.dt}</text><text x="0" y="${my+15}" fill="#6f859b" style="font-size:12px">${x.d} · ${x.wk}</text>`;
+  g+=`<text x="0" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:16px">${x.dt}</text><text x="0" y="${my+15}" fill="#6f859b" style="font-size:12px">${x.tbd?"未定":x.d} · ${x.wk}</text>`;
   if(x.alt){
    const h=x.alt/1800*(rh-12),bw=h*1.7,base=y+rh-5,py=base-h,cx=gx+bw/2;
    g+=`<polygon points="${gx},${base} ${cx},${py} ${gx+bw},${base}" fill="#c4473a"/><polygon points="${cx},${py} ${gx+bw},${base} ${cx+bw*0.08},${base}" fill="#8e2d25"/><polygon points="${cx-bw*0.12},${py+h*0.24} ${cx},${py} ${cx+bw*0.12},${py+h*0.24}" fill="#f4f8fb"/>`;
@@ -224,6 +227,7 @@ const drawV=W=>{
   }else if(x.spare){
    g+=`<text x="${gx}" y="${my+5}" fill="#ffbf5c" font-weight="700" style="font-size:15px">${x.sl||"备用日"}</text>`;
   }
+  g+="</g>";
  });
  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 };
@@ -243,6 +247,7 @@ const drawH=()=>{
  [1000,2000].forEach(a=>{const y=hz-a/2000*mH;g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#22344a" stroke-dasharray="2 5"/><text x="${W-4}" y="${y-4}" text-anchor="end" fill="#6f859b">${a} m</text>`});
  D.forEach((x,i)=>{
   const cx=L+cw*i+cw/2;
+  g+=x.tbd?'<g opacity=".6">':"<g>";
   if(x.alt){
    const h=x.alt/2000*mH,bw=Math.min(cw*0.96,h*1.5),py=hz-h;
    const lx=cx-bw/2,rx=cx+bw/2,sc=0.24;
@@ -260,7 +265,7 @@ const drawH=()=>{
    if(!x.alt){g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.nm||""}</text>`}
   }
   if(x.spare)g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#ffbf5c" font-weight="700">${x.sl||"备用日"}</text>`;
-  g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.dt}</text>`;
+  g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.dt}${x.tbd?" 未定":""}</text></g>`;
  });
  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 };
