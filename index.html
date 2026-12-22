@@ -10,7 +10,7 @@
 <style>
 /* VOICE everyday: a personal trip plan, practical and calm
    IDEA a winter trip read as one elevation profile: summits rise above the horizon, rides hang below it
-   PICTURE the 11-day skyline: every summit at true relative height, ride km as bars, drive days as dashes
+   PICTURE the day-by-day skyline: every summit at true relative height, ride km as bars, drive days as dashes
    COLOUR night-sea navy band, snow white, volcanic red for climbs, sea teal for rides, slate for driving
    TYPE Noto Sans SC 900 display + Noto Sans SC text
    LAYOUT navy band with title + figures, skyline full width beneath; then day list with hanging dates; phone stacks */
@@ -50,6 +50,8 @@ h2{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.2;margin:0
 :root[data-theme=dark] .tag,:root:not([data-theme=light]) .tag{color:light-dark(#fff,#0b1420)}
 .judge{margin-top:8px;font-size:14px;background:var(--soft);padding:8px 12px;border-radius:4px}
 .judge b{color:var(--warn)}
+.what .wx{font-size:14px;color:var(--mute);margin-bottom:6px}
+.wx b{color:var(--ink);margin-right:8px}
 .night{font-size:14px;color:var(--mute)}
 .night b{display:block;color:var(--ink);font-weight:500}
 .grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
@@ -75,13 +77,13 @@ td.n{white-space:nowrap}
     <div class="top">
       <div>
         <h1>2026 年末<br>九州 登山・骑行</h1>
-        <p class="sub">12/24（四）早上从千葉出发 → 1/3（日）回家 · 马自达 CX-60 · Canyon Ultimate CFR</p>
+        <p class="sub">12/24（四）凌晨从千葉出发 → 1/3（日）回家 · 马自达 CX-60 · Canyon Ultimate CFR</p>
       </div>
       <div class="figs">
         <div><b>3 座</b><span>百名山</span></div>
-        <div><b>约510 km</b><span>骑行</span></div>
-        <div><b>约3,000 km</b><span>驾驶</span></div>
-        <div><b>10 天</b><span>＋出发当天</span></div>
+        <div><b>约315 km</b><span>骑行</span></div>
+        <div><b>12/24–30</b><span>已定</span></div>
+        <div><b>12/31 起</b><span>看天气再定</span></div>
       </div>
     </div>
     <div class="scroll"><div class="sky" id="sky"></div></div>
@@ -93,7 +95,7 @@ td.n{white-space:nowrap}
 <section class="band">
   <div class="wrap">
     <h2>每日行程</h2>
-    <p class="lede">九州日出约 7:15、日落约 17:20。高原上骑行：10:00 以后出发，16:30 前下到低处。</p>
+    <p class="lede">12/24–12/30 已定，12/31 以后看天气再定；途中也会根据天气随时调整。天气是 tenki.jp 12/22 17:00 发布的市区预报（最高/最低气温），山上的气温是按海拔估算的。</p>
     <ol class="days" id="days"></ol>
   </div>
 </section>
@@ -103,12 +105,13 @@ td.n{white-space:nowrap}
     <h2>车中泊和天气调整</h2>
     <p class="lede">全程车中泊（12/8 决定），行程根据天气调整。</p>
     <ul class="night">
-      <li><b>爬山前一晚直接睡在登山口停车场</b>：现在没有需要在山上过夜的日子了（九重山不爬；韓国岳 12/28 当天开上去、当天下山）。天黑前、路面结冰前开上去，第二天早上不用在结冰的山路上开车。其余晚上睡道の駅ゆふいん、道の駅 阿蘇等。</li>
-      <li><b>唯一担心的是车（夏胎）</b>：下雪或结冰时车可能上不去，或在山上睡一晚后下不来。<b>寒潮 → 不爬山</b>，换成下面「备选骑行路线」里南部或海边的路线；上山那天傍晚，当晚到第二天的预报有降雪或冻结可能 → 不上去，睡山下（道の駅ゆふいん／道の駅 えびの）。没有防滑链，万一夜里下雪被困山上，只能等路面化开再下山，多带一天的水和食物。</li>
+      <li><b>爬山前一晚直接睡在登山口停车场</b>：12/24–12/30 不在山上过夜，韓国岳（12/28）和阿蘇山（12/30）都坐巴士当天上下山。</li>
+      <li><b>唯一担心的是车（夏胎）</b>：下雪或结冰时车可能上不去，或在山上睡一晚后下不来。<b>寒潮 → 不爬山</b>，换成下面「备选骑行路线」里南部或海边的路线；上山那天傍晚，当晚到第二天的预报有降雪或冻结可能 → 不上去，睡山下（道の駅 阿蘇／道の駅 えびの）。没有防滑链，万一夜里下雪被困山上，只能等路面化开再下山，多带一天的水和食物。</li>
       <li><b>山上过夜注意</b>：下雪时排气管不能被雪堵住，不整晚怠速；柴油在山下加满（防冻）；带除冰刮板。えびの高原停车场夜间能否停车现场确认。</li>
-      <li><b>每天傍晚</b>看未来两天的预报和道路信息（やまなみ 県道11号、阿蘇 県道111号、えびの 県道30号）：山上结冰或下雪 → 改骑下面「备选骑行路线」里南部或海边的路线，现在没有备用日：天气不好就把相邻两天的项目对调，或砍掉一项。每天只做一种活动。</li>
+      <li><b>每天傍晚</b>看未来两天的预报和道路信息（阿蘇 県道111号、えびの 県道30号）：山上结冰或下雪 → 改骑下面「备选骑行路线」里南部或海边的路线，现在没有备用日：天气不好就把相邻两天的项目对调，或砍掉一项。每天只做一种活动。</li>
       <li><b>路面冻结情报</b>（每天傍晚看，决定第二天上不上山）：<a href="https://s.n-kishou.co.jp/w/sp/frozen_level/frozen_level" target="_blank" rel="noopener">路面凍結予測（n-kishou）</a>；<a href="https://s.n-kishou.co.jp/w/sp/frozen_level/frozen_level_data?ba=45&amp;code=45150002&amp;li=2&amp;f=tk" target="_blank" rel="noopener">えびの高原的冻结情报</a></li>
-      <li><b>Live Camera</b>（出发前、上山前看现场有没有雪）：<a href="https://yamasuki-kujyu-fukuoka.jimdoweb.com/%E6%83%85%E5%A0%B1%E3%83%AA%E3%83%B3%E3%82%AF/" target="_blank" rel="noopener">九重周边 Live Camera・情报链接集</a>；<a href="https://livecam.asia/oita/yufu/beppuichinomiyasen-sagiridai.html" target="_blank" rel="noopener">狭霧台展望所 Live Camera（県道11号 別府一の宮線）</a>；<a href="https://www.kujuaid.net/contents/livecamera.html" target="_blank" rel="noopener">長者原登山口 Live Camera</a>；<a href="https://www.asophoto.com/livecamera.html" target="_blank" rel="noopener">阿蘇 Live Camera</a>；<a href="https://www.cametan.com/city/45209.html" target="_blank" rel="noopener">えびの市（えびの高原・韓国岳）Live Camera</a>；<a href="https://www.city-kirishima.jp/kirikan/kanko/bus/renzan.html" target="_blank" rel="noopener">霧島連山周遊バス（韓国岳备选：丸尾⇄えびの高原）</a>；<a href="https://dareyami.pmiyazaki.com/log/eid322.html" target="_blank" rel="noopener">宮崎・霧島 Live Camera（dareyami）</a>；<a href="https://livecam.asia/nagasaki/unzen/r57-houbaru.html" target="_blank" rel="noopener">国道57号 宝原橋 Live Camera（雲仙）</a>；<a href="https://livecam.asia/" target="_blank" rel="noopener">全国 Live Camera 一览（livecam.asia）</a></li>
+      <li><b>Live Camera</b>（出发前、上山前看现场有没有雪）：<a href="https://yamasuki-kujyu-fukuoka.jimdoweb.com/%E6%83%85%E5%A0%B1%E3%83%AA%E3%83%B3%E3%82%AF/" target="_blank" rel="noopener">九重周边 Live Camera・情报链接集</a>；<a href="https://livecam.asia/oita/yufu/beppuichinomiyasen-sagiridai.html" target="_blank" rel="noopener">狭霧台展望所 Live Camera（県道11号 別府一の宮線）</a>；<a href="https://www.kujuaid.net/contents/livecamera.html" target="_blank" rel="noopener">長者原登山口 Live Camera</a>；<a href="https://www.asophoto.com/livecamera.html" target="_blank" rel="noopener">阿蘇 Live Camera</a>；<a href="https://www.cametan.com/city/45209.html" target="_blank" rel="noopener">えびの市（えびの高原・韓国岳）Live Camera</a>；<a href="https://www.city-kirishima.jp/kirikan/kanko/bus/renzan.html" target="_blank" rel="noopener">霧島連山周遊バス（12/28 韓国岳：丸尾⇄えびの高原）</a>；<a href="https://dareyami.pmiyazaki.com/log/eid322.html" target="_blank" rel="noopener">宮崎・霧島 Live Camera（dareyami）</a>；<a href="https://livecam.asia/nagasaki/unzen/r57-houbaru.html" target="_blank" rel="noopener">国道57号 宝原橋 Live Camera（雲仙）</a>；<a href="https://livecam.asia/" target="_blank" rel="noopener">全国 Live Camera 一览（livecam.asia）</a></li>
+      <li><b>阿蘇山</b>：<a href="https://tenki.jp/mountain/famous100/9/46/197.html" target="_blank" rel="noopener">山的天气（看 1600m 的气温和风速）</a>；<a href="https://www.aso-volcano.jp/" target="_blank" rel="noopener">火口规制情报</a>；<a href="https://www.sankobus.jp/bus/asosen/jikoku/" target="_blank" rel="noopener">阿蘇登山線巴士时刻表（12/29–1/3 照常运行）</a></li>
       <li><b>湯布院、別府一带的日归温泉（备选）</b>：<b>堀田温泉</b>（別府市堀田町12番5号，別府IC 约 3 分钟）：別府市営，6:30–22:30（14:00–15:00 清扫不能进），第1水曜休（祝日顺延），大人 300 日元，内汤＋露天。有休息室但不能过夜，夜间能否停车未写。<b>別府 桜湯</b>（〒874-0831 大分県別府市堀田町27−8，堀田温泉附近）：无休，大浴场平日 500 日元、周末 700 日元，最晚 22:00 进场；另有 20 间投币式包场家族风呂（1 小时 2,000–3,000 日元），☎0977-25-8431。<b>下ん湯</b>（湯布院 金鱗湖边）：茅草屋顶的混浴共同浴场，约 10:00–22:00，200–300 日元投进入口的箱子。不分男女，不能穿衣服或泳衣，毛巾不能放进汤里，禁止拍照；没有淋浴、不能用肥皂，进汤前用浴池的汤冲身（かけ湯）。</li>
       <li>车窗开一条缝防结露；每天找日归温泉洗澡。</li>
     </ul>
@@ -122,11 +125,11 @@ td.n{white-space:nowrap}
     <table class="stack"><thead><tr><th>级别</th><th>路线</th><th>坡</th><th>距离</th><th>适合的天气</th></tr></thead><tbody>
 <tr><td data-l="级别" class="n"><b>S</b></td><td data-l="路线"><span><b>しまなみ海道</b><br><span class="night">尾道⇄今治，岛和桥连成一线（官方ブルーライン，往返 144 km；在多々羅折返 82 km）。原来的 12/25 安排，12/17 移到备选，可在去程或回程顺路骑</span></span></td><td data-l="坡" class="n">⛰ 桥头坡道</td><td data-l="距离" class="n">82–144 km</td><td data-l="适合的天气">风小（桥上侧风大）</td></tr>
 <tr><td data-l="级别" class="n"><b>S</b></td><td data-l="路线"><span><b>平戸・生月島サンセットウェイ</b><br><span class="night">日本海边的悬崖和草原公路（已做 GPX：从道の駅 生月大橋出发，60 km / +900 m）</span></span></td><td data-l="坡" class="n">⛰⛰ 起伏多</td><td data-l="距离" class="n">约 60 km</td><td data-l="适合的天气">风小（在日本海一侧）</td></tr>
-<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>雲仙 仁田峠 + 島原半島</b>（已排进 1/1）<br><span class="night">近看普賢岳，远眺有明海</span></span></td><td data-l="坡" class="n">⛰⛰⛰ 爬升约 1,000 m</td><td data-l="距离" class="n">约 60–80 km</td><td data-l="适合的天气">晴天；寒潮时只骑海边</td></tr>
+<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>雲仙 仁田峠 + 島原半島</b><br><span class="night">近看普賢岳，远眺有明海</span></span></td><td data-l="坡" class="n">⛰⛰⛰ 爬升约 1,000 m</td><td data-l="距离" class="n">约 60–80 km</td><td data-l="适合的天气">晴天；寒潮时只骑海边</td></tr>
 <tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>天草五橋 + 上天草</b><br><span class="night">五座桥串起岛屿</span></span></td><td data-l="坡" class="n">⛰⛰</td><td data-l="距离" class="n">约 60–80 km</td><td data-l="适合的天气">寒潮时也能骑</td></tr>
-<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>天草西海岸サンセットライン</b>（已排进 12/31）<br><span class="night">海岸线加夕阳</span></span></td><td data-l="坡" class="n">⛰⛰</td><td data-l="距离" class="n">约 60–80 km</td><td data-l="适合的天气">风小，下午骑</td></tr>
-<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>桜島一周 + 湯之平展望所</b>（已排进 12/30）<br><span class="night">绕活火山一圈，再上展望所近看火山口</span></span></td><td data-l="坡" class="n">⛰ 约 300 m</td><td data-l="距离" class="n">约 40–50 km</td><td data-l="适合的天气">寒潮时也能骑</td></tr>
-<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>日南海岸</b><br><span class="night">青島、堀切峠、鵜戸神宮</span></span></td><td data-l="坡" class="n">⛰ 短坡</td><td data-l="距离" class="n">约 80–100 km</td><td data-l="适合的天气">寒潮时首选</td></tr>
+<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>天草西海岸サンセットライン</b><br><span class="night">海岸线加夕阳</span></span></td><td data-l="坡" class="n">⛰⛰</td><td data-l="距离" class="n">约 60–80 km</td><td data-l="适合的天气">风小，下午骑</td></tr>
+<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>桜島一周 + 湯之平展望所</b>（已排进 12/26）<br><span class="night">绕活火山一圈，再上展望所近看火山口</span></span></td><td data-l="坡" class="n">⛰ 约 300 m</td><td data-l="距离" class="n">约 40–50 km</td><td data-l="适合的天气">寒潮时也能骑</td></tr>
+<tr><td data-l="级别" class="n"><b>A</b></td><td data-l="路线"><span><b>日南海岸</b>（已排进 12/25）<br><span class="night">青島、堀切峠、鵜戸神宮</span></span></td><td data-l="坡" class="n">⛰ 短坡</td><td data-l="距离" class="n">约 80–100 km</td><td data-l="适合的天气">寒潮时首选</td></tr>
 <tr><td data-l="级别" class="n"><b>B</b></td><td data-l="路线"><span><b>指宿・開聞岳一周</b><br><span class="night">池田湖和開聞岳</span></span></td><td data-l="坡" class="n">基本平</td><td data-l="距离" class="n">约 60–70 km</td><td data-l="适合的天气">寒潮时也能骑</td></tr>
 <tr><td data-l="级别" class="n"><b>B</b></td><td data-l="路线"><span><b>糸島半島一周</b><br><span class="night">海边和咖啡店</span></span></td><td data-l="坡" class="n">基本平</td><td data-l="距离" class="n">约 60–70 km</td><td data-l="适合的天气">风小</td></tr>
 <tr><td data-l="级别" class="n"><b>B</b></td><td data-l="路线"><span><b>都井岬</b><br><span class="night">野马和灯塔</span></span></td><td data-l="坡" class="n">⛰ 短坡</td><td data-l="距离" class="n">约 40–50 km</td><td data-l="适合的天气">寒潮时也能骑</td></tr>
@@ -136,18 +139,18 @@ td.n{white-space:nowrap}
     <ul class="night">
       <li><b>神崎鼻</b>（長崎県佐世保市）：日本本土最西端，有纪念碑和小公园。从道の駅 生月大橋开车约 1 小时，可以和平戸・生月骑行同一天去。</li>
       <li><b>佐多岬</b>（鹿児島県南大隅町）：日本本土最南端，从停车场步行约 20 分钟到展望台，可以看到灯塔。鹿屋开车约 1.5 小时，鹿児島市经垂水开车约 2.5–3 小时，可以和桜島、都井岬的安排同一天去。</li>
-      <li><b>大三東駅</b>（おおみさき，長崎県島原市，島原鉄道）：号称“日本离海最近的车站”，站台紧贴有明海，挂满写着心愿的黄色手帕。<b>已写进 1/1 雲仙・島原骑行的行程</b>。</li>
+      <li><b>大三東駅</b>（おおみさき，長崎県島原市，島原鉄道）：号称“日本离海最近的车站”，站台紧贴有明海，挂满写着心愿的黄色手帕。<b>在雲仙・島原半島的骑行路线附近，未定</b>。</li>
       <li><b>来島海峡大橋展望所</b>（糸山公園展望台／来島海峡展望館，愛媛県今治市）：从高处俯瞰来島海峡大橋三座吊桥连在一起的全景。就在しまなみ折返点サンライズ糸山旁边，往上骑一小段坡就到。<b>在备选しまなみ路线上</b>（只有骑到今治的 144 km 版才经过）。</li>
       <li><b>亀老山展望公園</b>（今治市吉海町，大島）：山顶展望台，从高处看来島海峡大橋和岛屿，是しまなみ最有名的景观。从道の駅 よしうみいきいき館一带往上爬，单程约 3–4 km 陡坡，往返多出约 7–8 km、爬升约 300 m。<b>在备选しまなみ路线上</b>（同样只有 144 km 版经过大島）。</li>
-      <li><b>大御神社</b>（宮崎県日向市日知屋1）：建在海边柱状节理岩石上的神社，供奉天照大御神，境内的海蚀洞里还有一座小神社。附近有日向岬「馬ヶ背」（柱状节理的大断崖，开车约 10 分钟）。主计划不经过；寒潮时从由布院沿東九州道往南切换到日南、鹿児島方向时顺路（日向IC 一带）。未定。</li>
-      <li><b>鵜戸神宮</b>（宮崎県日南市宮浦3232）：建在海边断崖岩洞里的神社，朱红色的本殿在洞窟中。可以往崖下的「亀石」扔「運玉」许愿。通常 6:00–18:00 开放，免费。<b>在「备选骑行路线」日南海岸那条线上</b>（青島 → 堀切峠 → 鵜戸神宮），寒潮时切换到南部海边方案也会经过。未定。</li>
-      <li><b>池の窪園地</b>（熊本県阿蘇郡南阿蘇村中松）：阿蘇南登山道路（吉田線）半山腰的草原，直径约 600 m 的浅洼地里有两个小火口，西边的积水成池（「池の窪タフリング」），展望所能俯瞰南阿蘇，还放牧着赤牛。免费，24 小时开放。<b>就在 12/27 阿蘇イチルート下吉田線的途中（约 25 km 处，位置是估算的）</b>，已写进 D3 的行程。</li>
-      <li><b>見晴台駅</b>（南阿蘇鉄道，熊本県阿蘇郡南阿蘇村）：木造的乡下小站，背后就是阿蘇五岳，很好拍。<b>就在 12/27 阿蘇イチルート旁边（约 35.5 km 处，离路线约 120 m）</b>，已写进 D3 的行程。</li>
-      <li><b>上色見熊野座神社</b>（熊本県阿蘇郡高森町）：长满青苔的石阶参道两边排着近百座石灯笼，尽头是中间开了大洞的巨岩「穿戸岩」。<b>就在 12/27 阿蘇イチルート旁边（约 42.8 km 处，离路线约 270 m）</b>，已写进 D3 的行程。石阶冬天容易滑，骑行鞋要小心走。</li>
+      <li><b>大御神社</b>（宮崎県日向市日知屋1）：建在海边柱状节理岩石上的神社，供奉天照大御神，境内的海蚀洞里还有一座小神社。附近有日向岬「馬ヶ背」（柱状节理的大断崖，开车约 10 分钟）。12/24 沿東九州道去日南时顺路（日向IC 一带），不过到的时候天已经黑了。未定。</li>
+      <li><b>鵜戸神宮</b>（宮崎県日南市宮浦3232）：建在海边断崖岩洞里的神社，朱红色的本殿在洞窟中。可以往崖下的「亀石」扔「運玉」许愿。通常 6:00–18:00 开放，免费。<b>在「备选骑行路线」日南海岸那条线上</b>（青島 → 堀切峠 → 鵜戸神宮），12/25 下雨骑不了的话就去这里观光。</li>
+      <li><b>池の窪園地</b>（熊本県阿蘇郡南阿蘇村中松）：阿蘇南登山道路（吉田線）半山腰的草原，直径约 600 m 的浅洼地里有两个小火口，西边的积水成池（「池の窪タフリング」），展望所能俯瞰南阿蘇，还放牧着赤牛。免费，24 小时开放。<b>就在 12/29 阿蘇いち下吉田線的途中（约 25 km 处，位置是估算的）</b>，已写进 12/29 的行程。</li>
+      <li><b>見晴台駅</b>（南阿蘇鉄道，熊本県阿蘇郡南阿蘇村）：木造的乡下小站，背后就是阿蘇五岳，很好拍。<b>就在 12/29 阿蘇いち旁边（约 35.5 km 处，离路线约 120 m）</b>，已写进 12/29 的行程。</li>
+      <li><b>上色見熊野座神社</b>（熊本県阿蘇郡高森町）：长满青苔的石阶参道两边排着近百座石灯笼，尽头是中间开了大洞的巨岩「穿戸岩」。<b>就在 12/29 阿蘇いち旁边（约 42.8 km 处，离路线约 270 m）</b>，已写进 12/29 的行程。石阶冬天容易滑，骑行鞋要小心走。</li>
       <li><b>サイクリストの聖地 纪念碑</b>（道の駅 多々羅しまなみ公園，大三島）：しまなみ骑行者必拍的纪念碑，背景是多々羅大橋。就在路线上（约 41 km），两个版本都经过（82 km 版在这里折返）。<b>在备选しまなみ路线上</b>。</li>
       <li><b>海の見えるカフェ</b>（〒794-0001 愛媛県今治市砂場町2丁目7-30）：来島海峡大橋桥头的咖啡店，有面朝海的露台，可以看大桥和濑户内海。在折返点サンライズ糸山附近，适合折返时休息、吃东西。<b>营业时间和定休日没查到</b>，出发前要确认。<b>在备选しまなみ路线上</b>（只有 144 km 版经过）。</li>
-      <li><b>﨑津集落・﨑津教会</b>（熊本県天草市河浦町﨑津）：海边小渔村里的哥特式教会，是世界遗产「長崎と天草地方の潜伏キリシタン関連遺産」的一部分。<b>在天草下島一周骑行（Garmin 课程「天草西海岸サンセットライン」，从下田温泉 白鷺館出发，95 km / +约 890 m）的约 77 km 处</b>，课程走的是 R389 新路，离村子约 300 m，要拐进去（往返多约 1 km）。<b>已写进 12/31 的行程</b>。</li>
-      <li><b>釜蓋神社</b>（射楯兵主神社，鹿児島県南九州市頴娃町別府，国道226号边的海角上）：头顶锅盖从拝殿走到鸟居，锅盖不掉下来就能实现愿望；海边能看到開聞岳。离開聞岳直线约 13 km，和 12/29 看日出的御茶屋の場公園在同一段海岸。<b>可以安排在 12/29 看完日出、9:00 爬開聞岳之前顺路去</b>（社务所开门时间要确认）。</li>
+      <li><b>﨑津集落・﨑津教会</b>（熊本県天草市河浦町﨑津）：海边小渔村里的哥特式教会，是世界遗产「長崎と天草地方の潜伏キリシタン関連遺産」的一部分。<b>在天草下島一周骑行（Garmin 课程「天草西海岸サンセットライン」，从下田温泉 白鷺館出发，95 km / +约 890 m）的约 77 km 处</b>，课程走的是 R389 新路，离村子约 300 m，要拐进去（往返多约 1 km）。<b>未定</b>。</li>
+      <li><b>釜蓋神社</b>（射楯兵主神社，鹿児島県南九州市頴娃町別府，国道226号边的海角上）：头顶锅盖从拝殿走到鸟居，锅盖不掉下来就能实现愿望；海边能看到開聞岳。离開聞岳直线约 13 km，和看日出的御茶屋の場公園在同一段海岸。<b>可以安排在 12/27 爬開聞岳之前顺路去</b>（社务所开门时间要确认）。</li>
     </ul>
   </div>
 </section>
@@ -161,25 +164,35 @@ td.n{white-space:nowrap}
 <tr><td data-l="项目">柴油（约 3,000 km）</td><td data-l="金额" class="n">30,000</td></tr>
 <tr><td data-l="项目">高速费</td><td data-l="金额" class="n">60,000</td></tr>
 <tr><td data-l="项目">温泉（1,000 × 10 天）</td><td data-l="金额" class="n">10,000</td></tr>
-<tr><td data-l="项目">渡船（12/31 蔵之元→牛深 3,500、1/1 鬼池→口之津 4,000）</td><td data-l="金额" class="n">7,500</td></tr>
+<tr><td data-l="项目">渡船（桜島フェリー，以及 12/31 以后的船，预留）</td><td data-l="金额" class="n">7,500</td></tr>
 <tr><td data-l="项目">停车等杂费</td><td data-l="金额" class="n">5,000</td></tr>
 <tr><td data-l="项目"><b>合计</b></td><td data-l="金额" class="n"><b>约 162,500</b></td></tr>
     </tbody></table>
   </div>
 </section>
 
-<footer class="band foot"><div class="wrap">根据 kyushu-shikoku-trip-plan.md 整理，2026-12-04，12-20 更新。时间、距离都是估算；规制和路况出发前再确认。</div></footer>
+<footer class="band foot"><div class="wrap">根据 kyushu-shikoku-trip-plan.md 整理，2026-12-04，12-22 更新。时间、距离都是估算；规制和路况出发前再确认。</div></footer>
 
 <script>
 {
 const D=[
- {d:"出发",c:[[1, "轮胎：夏胎出发，不带链"], [1, "Garmin 课程已建好（やまなみ、阿蘇イチ）"], [0, "出发前三天起每天查 JARTIC / NEXCO 冬季规制"], [0, "车上过夜装备：睡袋、睡垫、暖宝宝"], [0, "开会用：选有 Wi-Fi、人少的 SA；手机热点、充电"]],dt:"12/24",wk:"四",k:"drive",km:1150,lab:"1,150 km",t:"开车 千葉 → 別府 桜湯（途中在 SA 上班）",b:"目的地：別府桜湯（日归温泉，〒874-0831 大分県別府市堀田町27−8，☎0977-25-8431）；备选：堀田温泉（別府市堀田町12番5号，就在附近）。早上 5–6 点出发，東名 → 新東名 → 伊勢湾岸 → 新名神 → 山陽道 → 中国道 → 九州道 → 大分道 → 別府IC（下高速约 3 分钟），约 1,150 km，纯开车约 13 小时。途中在 SA 上班开会三次（各约 30 分钟）：9 点、12 点、15–16 点。预计 19–21 点到，泡桜湯（无休，大浴场平日 500 日元、22:00 截止进场；之后只能泡包场家族风吕）。21:30 以后才到、或者想省钱 → 堀田温泉（22:30 关门，300 日元）。泡完从別府IC 走大分道到湯布院IC，约 25 分钟，去道の駅ゆふいん睡（两家都是日归温泉，不能过夜）。",n:"道の駅ゆふいん（车上）"},
- {d:"D1",c:[[0, "前一天查やまなみハイウェイ（県道11号）、牧ノ戸峠路况"], [0, "早上看由布岳一圈的高处（猪の瀬戸，约 830 m）有没有冻结；冻结就跳过由布岳一圈，直接骑 108 km 版"], [0, "12:30 前没到牧ノ戸（约 60 km）→ 在長者原折返"], [0, "上山前在山区加满柴油（防冻）"], [0, "出发前在湯布院买好晚饭、第二天早饭和行动食"]],dt:"12/25",wk:"五",k:"ride",km:132,lab:"132 km",road:1,t:"由布岳・九重周回",b:"8:00 左右从道の駅ゆふいん出发，先绕由布岳一圈（猪の瀬戸・塚原一带，最高约 830 m，约 25 km 回到由布院）→ やまなみ → 長者原 → 牧ノ戸峠（1,333 m）→ 瀬の本 → 久住高原 → 長湯 → 庄内（最低约 140 m）→ 由布院 一周，132 km / +2,655 m，16:30 前骑完（日落约 17:20）。Garmin 课程「九重山＋由布岳一週」。前一天开了约 13 小时，早上太累就跳过由布岳一圈骑 108 km 版。（可选）早上 7 点去狭霧台看晨雾。骑完在湯布院泡温泉（例如乙丸温泉館），然后走低处的路开去道の駅 阿蘇（湯布院IC → 大分道 → 大分 → R57，约 2–2.5 小时；晚上不走牧ノ戸，容易结冰）。太累就睡道の駅ゆふいん，12/26 早上再去阿蘇、改骑阿蘇イチ，12/27 再爬高岳。",j:"由布岳一圈冻结 → 跳过，骑 108 km 版；牧ノ戸结冰 → 改骑往返路线、在長者原折返（54 km / +1,050 m），或改成湯布院观光",n:"道の駅 阿蘇（车上）"},
- {d:"D2",c:[[0, "出发前一周：阿蘇火山规制（aso-volcano.jp）、阿蘇山上 → 砂千里 → 中岳路线是否开放"], [0, "带冰爪"], [1, "ASO BASE BACKPACKERS 已取消，改睡道の駅 阿蘇"]],dt:"12/26",wk:"六",k:"hike",alt:1592,name:"阿蘇高岳",road:1,t:"阿蘇高岳 1,592 m",b:"阿蘇山上広場 → 南岳分岐 → 中岳 → 高岳 → 天狗の舞台 → 高岳東峰 → 月見小屋 → 中岳 → 原路返回。11.3 km / +714 m，约 4 小时 17 分；5:17 出发，约 9:40 回到车上（要带冰爪）。开车上山和 12/27 骑行是同一条路，夏胎天黑上山要注意结冰，正好当骑行前的路况侦察。",j:"山上条件不好 → 和 12/27 对调，或者用备用日",n:"道の駅 阿蘇（车上）"},
- {d:"D3",c:[[0, "熊本県道：阿蘇吉田線、赤水線、坊中線是否通行"], [0, "草千里结冰或封路 → 只骑北侧约 60 km；吉田線封闭 → 约 90 km"], [0, "13:30 还没到宮地（63 km）→ 走国道57 直接回阿蘇駅"], [0, "山上広場自行车 16:00 前出闸"], [0, "打卡：下吉田線途中（约 25 km）池の窪園地"], [0, "打卡：约 35.5 km 南阿蘇鉄道 見晴台駅，离路线约 120 m"], [0, "打卡：约 42.8 km（高森）上色見熊野座神社，离路线约 270 m；石阶滑，小心走"]],dt:"12/27",wk:"日",k:"ride",km:120,lab:"60–120 km",t:"阿蘇イチルート",b:"9:00 从阿蘇駅前出发（道の駅阿蘇停车），17:00 前回来。草千里、山上広場、根子岳、ミルクロード、大観峰；下吉田線途中（约 25 km）打卡池の窪園地，约 35.5 km 处顺路打卡南阿蘇鉄道 見晴台駅，约 42.8 km 处（高森）打卡上色見熊野座神社。",n:"道の駅 阿蘇（车上）"},
- {d:"D4",c:[[0, "出发前：霧島新燃岳警戒级别、韓国岳登山道规制"], [0, "九州道 人吉〜えびの 冬季规制"], [0, "当天早上看県道30号路况"], [0, "带チェーンスパイク，山顶风大"], [0, "备选：坐霧島連山周遊バス上山（丸尾 10:30 → えびの高原 10:56；回程 えびの高原 16:00 → 丸尾 16:26）。上车点＝霧島温泉観光案内所（霧島温泉市場内，丸尾バス停，导航：霧島市牧園町高千穂3878-114），车停市场免费停车场（约52台），不用自己开冻结山路；年末和冻结时是否运行要电话确认 ☎0995-45-6733"], [1, "えびの高原ホテル已取消（当天上下山，不在山上过夜）"]],dt:"12/28",wk:"一",k:"hike",alt:1700,name:"韓国岳",road:1,t:"霧島山 韓国岳 1,700 m → 指宿",b:"早上7点从阿蘇出发，约3小时（九州道 熊本IC→えびのIC→県道30号）到えびの高原；10点以后路面一般已化冻，当天上下山，不在山上过夜。上韓国岳往返约3小时（规制允许的话再加高千穂峰）。下山后往南开约2.5–3小时（溝辺IC→鹿児島IC，再沿海走R226）到指宿，泡温泉、吃晚饭。",j:"県道30号冻结或有规制 → 不上去，直接去指宿，韓国岳取消",n:"道の駅 山川港活お海道（车上）"},
- {d:"D5",c:[[0, "前一天看天气（多云看不到日出）"], [0, "5:20 出发，6:00 前到御茶屋の場公園"], [0, "道の駅 たるみず 夜间停车要确认"], [0, "打卡：重富海岸、福山 黒酢の壺畑（营业时间要确认）"]],dt:"12/29",wk:"二",k:"hike",alt:924,name:"開聞岳",t:"開聞岳日出 → 開聞岳 924 m → 桜島",b:"5:20出发，6:00前到御茶屋の場公园（南九州市知覧町塩屋，约30分钟）看開聞岳日出（日出约7:15；太阳正好从山顶升起的「ダイヤモンド」只有特定几天对得上，这天不一定）→ 开约30分钟到2合目登山口，9:00左右开爬，往返约5小时，14:00前下山 → 不坐船，沿錦江湾开车绕去桜島（指宿 → 鹿児島市 → 姶良 → 国分 → 福山 → 垂水 → 桜島口，约2.5–3小时；天黑约17:20，下山后不泡温泉直接走）。顺路打卡：重富海岸（姶良，隔海看桜島的沙滩，约16:00）→ 福山 黒酢の壺畑（坂元のくろず，几万个黑醋坛子排在海边，背后是桜島；店的营业时间要确认，约16:45）→ 傍晚到垂水，泡垂水的温泉，在道の駅 たるみず湯っ足り館泡足汤（桜島就在对面）。",n:"道の駅 たるみず湯っ足り館（车上，垂水）"},
- {d:"D6",c:[[0, "長島一带车中泊地点要确认"], [0, "打卡：黒神埋没鳥居、有村溶岩展望所；北上途中出水的鹤"]],dt:"12/30",wk:"三",k:"ride",km:58,lab:"约 55–60 km",t:"垂水 → 桜島一周 ＋ 湯之平展望所 → 長島",b:"从道の駅 たるみず骑约10km到桜島口，逆时针绕桜島一周约36km（途中黒神埋没鳥居、有村溶岩展望所），再上湯之平展望所（约+300m），回到垂水合计约55–60km（估算），上午到中午骑完；桜島港旁边的溶岩なぎさ公園足湯可以泡脚。下午北上到長島，约3–3.5小时：坐桜島フェリー到鹿児島（约15分钟）最快；不坐船就绕回国分再走九州道 → 南九州西回り道 → 出水（顺路看出水的鹤，ツル観察センター）→ 長島（R389），到蔵之元港附近。",n:"長島一带（车上，蔵之元港附近）"},
+ {"d": "出发", "dt": "12/24", "wk": "四", "k": "drive", "km": 1350, "lab": "约1,350 km", "t": "开车 千葉 → 日南", "w": "日南 18/9°C，白天晴，夜里转阴，降水 40%", "b": "凌晨 2–3 点出发，开到宮崎県日南一带，约 1,350 km，纯开车约 16–17 小时。途中在 SA 上班开会三次（各约 30 分钟）：9 点、12 点、15–16 点。加上休息，预计晚上 10 点以后到。", "j": "太累就在途中的 SA 睡，12/25 骑行 12 点左右才开始，早上再开过去也来得及", "n": "日南一带（车上，地点待定）", "c": [[1, "轮胎：夏胎出发，不带链"], [0, "沿途查 JARTIC / NEXCO 冬季规制"], [0, "车上过夜装备：睡袋、睡垫、暖宝宝"], [0, "开会用：选有 Wi-Fi、人少的 SA；手机热点、充电"], [0, "打电话问霧島的巴士 ☎0995-45-6733：12/28 是否运行、结冰时停不停、要不要预约"]]},
+ {"d": "D1", "dt": "12/25", "wk": "五", "k": "ride", "km": 82, "lab": "82 km", "nm": "日南海岸", "t": "日南海岸 → 桜島", "w": "日南 18/12°C，上午小雨 1mm，下午阴转晴，西风 2–3m/s", "b": "上午等雨停，12 点左右出发，骑日南海岸一圈，82 km / +809 m，起终点都在青島南边，约 16:30–17:00 骑完（日落 17:17）。骑完开车去桜島，约 2.5 小时。", "j": "雨停得晚或路面太湿 → 缩短距离，或改成观光（青島、鵜戸神宮）", "n": "桜島港附近（车上，能否过夜要确认）", "c": [[0, "路面湿，下坡慢一点；带前后灯"], [0, "晚上看气象厅的桜島降灰予報"]]},
+ {"d": "D2", "dt": "12/26", "wk": "六", "k": "ride", "km": 113, "lab": "约113 km", "nm": "桜島", "t": "桜島一周 ＋ 錦江湾 → 指宿", "w": "鹿児島 9/5°C，全天阴，降水 40%、0mm，西北风 4–6m/s", "b": "7:30 左右从桜島港出发，先骑桜島一周（约 37 km），坐渡轮到鹿児島港（约 15 分钟），再沿錦江湾北岸经加治木、福山、牛根，从桜島南岸回到桜島港。骑行约 113 km / +710 m，约 14:30 骑完。之后坐渡轮开车去指宿，赶得上就看日落（17:22），不过傍晚预报是阴天。", "j": "风太大或太冷 → 只骑桜島一周（约 37 km）", "n": "道の駅 山川港活お海道（车上）", "c": [[0, "寒潮第一天：防风外套、厚手套"], [0, "火山灰会往桜島东南边（有村、黒神）飘，带眼镜和口罩"]]},
+ {"d": "D3", "dt": "12/27", "wk": "日", "k": "hike", "alt": 924, "name": "開聞岳", "t": "開聞岳 924 m → 指宿日落", "w": "指宿 10/3°C，上午阴，下午晴时多云，北风 3m/s", "b": "这几天最冷的一天，只在低处活动。10 点左右从 2 合目登山口开爬，往返约 5 小时，15:00 左右下山，下午天气更好。之后看日落（17:22），泡指宿的温泉。", "n": "道の駅 山川港活お海道（车上）", "c": [[0, "傍晚查えびの高原的冻结情报，决定第二天上不上韓国岳"], [0, "看日出时的云量预报"]]},
+ {"d": "D4", "dt": "12/28", "wk": "一", "k": "hike", "alt": 1700, "name": "韓国岳", "road": 1, "t": "開聞岳日出 → 韓国岳 1,700 m → 阿蘇", "w": "指宿早上晴时多云；えびの市区 8/-1°C，白天阴，西风 2–3m/s；えびの高原估算约 2/-7°C", "b": "在御茶屋の場公園（南九州市知覧町塩屋）看開聞岳日出（7:15），7:30 出发，约 2 小时 15 分到丸尾，车停霧島温泉市場。坐 10:30 的霧島連山周遊バス，10:56 到えびの高原，韓国岳往返约 3 小时，坐 16:00 的巴士，16:26 回到丸尾。再开约 3 小时到阿蘇。", "j": "えびの高原结冰或巴士停运 → 放弃韓国岳，看完日出直接去阿蘇（约 4.5 小时），不顺延到 12/29", "n": "道の駅 阿蘇（车上）", "c": [[0, "巴士上车点＝霧島温泉観光案内所（霧島温泉市場内，丸尾バス停，导航：霧島市牧園町高千穂3878-114），免费停车场约 52 台"], [0, "新燃岳现在是警戒级别 2；韓国岳登山道是否开放要确认"], [0, "带チェーンスパイク，山顶在零下"], [0, "丸尾 → 阿蘇的夜路，查九州道和国道57号有没有结冰"]]},
+ {"d": "D5", "dt": "12/29", "wk": "二", "k": "ride", "km": 120, "lab": "120 km", "nm": "阿蘇いち", "road": 1, "t": "阿蘇いち", "w": "阿蘇 6/1°C，上午阴，下午多云有时晴，西风 3–5m/s", "b": "10:00 从阿蘇駅前出发（车停道の駅 阿蘇），120 km / +2,355 m，约 7 小时，17:00 前回来（日落 17:18）。草千里、山上広場、根子岳、ミルクロード、大観峰；下吉田線途中（约 25 km）打卡池の窪園地，约 35.5 km 处打卡南阿蘇鉄道 見晴台駅，约 42.8 km 处（高森）打卡上色見熊野座神社。", "j": "草千里结冰或封路 → 只骑北侧约 60 km；吉田線封闭 → 约 90 km；预报变差 → 和 12/30 对调", "n": "道の駅 阿蘇（车上）", "c": [[0, "前一晚看最新预报，决定要不要和爬山对调"], [0, "熊本県道：阿蘇吉田線、赤水線、坊中線是否通行"], [0, "14:30 还没到宮地（63 km）→ 走国道57 直接回阿蘇駅"], [0, "15:30 还没到大観峰 → 直接下山，天黑会结冰"], [0, "带前后灯、防风外套、厚手套"]]},
+ {"d": "D6", "dt": "12/30", "wk": "三", "k": "hike", "alt": 1592, "name": "阿蘇高岳", "road": 1, "t": "阿蘇山（高岳 1,592 m）", "w": "阿蘇 5/0°C，白天阴，降水 30–40%、0mm，西风 2–5m/s；山顶估算约 -7 到 -2°C", "b": "坐 9:40 的巴士从阿蘇駅前上山（单程 1,000 日元），10:15 到阿蘇山上ターミナル。皿山迂回ルート → 南岳 → 中岳 → 高岳 → 高岳東峰 → 原路返回，10.6 km / +705 m，计划 3 小时 15 分（不含休息）。下山坐 13:50 或 14:25 的巴士，末班 16:30。", "j": "巴士因结冰停运 → 不上山，或改到 12/31。12/29 晚上确认山上不结冰，才考虑凌晨 4:30 自己开车上去", "n": "待定（看 12/31 去哪里）", "c": [[0, "12/27 晚上起，看 tenki.jp 阿蘇山页面 1600m 的气温和风速：超过 15m/s 就不去"], [0, "前一天查 aso-volcano.jp 的火口规制（现在是警戒级别 2，砂千里禁止进入）"], [0, "带冰爪、防风外套"], [0, "回程巴士：11:05、11:55、12:40、13:15、13:50、14:25、14:50、15:40、16:30"]]}
+];
+// 备份：12/31 以后的暂定行程，不显示在网页上。确定后把条目移到上面的 D 里。
+const BACKUP_TENTATIVE=[
+ {"d": "D7", "dt": "12/31", "wk": "四", "k": "ride", "km": 70, "lab": "70 km", "nm": "雲仙", "road": 1, "t": "【暂定】雲仙 ＋ 島原半島 → 由布院方向", "w": "島原 9/3°C，晴时多云，西北风 3–4m/s；雲仙市风 5–7m/s", "b": "早上从熊本港坐船到島原（熊本フェリー，12/26–1/3 预约有名额限制），10 点左右骑雲仙＋島原半島，70 km / +1,247 m，最高 915 m，约 5 小时。骑完往由布院方向开约 3 小时。", "j": "12/30 晚上决定：雲仙结冰 → 不坐船，改骑天草五橋（全程 167 km / +1,102 m，骑到一半折返）", "n": "大分道沿途低处，如玖珠（车上）", "c": [[0, "熊本フェリー 预约和取消规则"]]},
+ {"d": "D8", "dt": "1/1", "wk": "五", "k": "hike", "alt": 1583, "name": "由布岳", "road": 1, "t": "【暂定】由布岳 1,583 m", "w": "由布市 9/1°C，上午晴，下午多云有时晴，西风 3–4m/s", "b": "9–10 点从正面登山口（约 780 m）开爬，下山后泡温泉。", "j": "山路结冰 → 不去；天草转晴 → 改骑天草西海岸（95 km / +993 m），从口之津坐船到鬼池", "n": "由布院或別府（车上）", "c": []},
+ {"d": "D9", "dt": "1/2", "wk": "六", "k": "drive", "km": 430, "lab": "约430 km", "t": "【暂定】回程 由布院 → 吉備SA", "w": "由布市 10/0°C，晴时多云", "b": "往回开到山陽道 吉備SA（上り）。", "n": "山陽道 吉備SA（上り，车上）", "c": []},
+ {"d": "D10", "dt": "1/3", "wk": "日", "k": "drive", "km": 650, "lab": "650 km", "t": "【暂定】开车回家", "w": "未查", "b": "约 650 km，正赶上返程高峰，早上 6 点前出发。", "n": "到家", "c": []}
+];
+// 备份：12/18 版的 12/31–1/3 行程，不显示在网页上。
+const BACKUP_1218=[
  {d:"D7",c:[[0, "三和フェリー 蔵之元 → 牛深 年末时刻表"], [0, "白鷺館 大年夜营业时间"], [0, "打卡：约 77 km 拐进﨑津集落・﨑津教会（离路线约 300 m）"]],dt:"12/31",wk:"四",k:"ride",km:95,lab:"95 km",t:"天草下島一周（天草西海岸サンセットライン）",b:"早班渡轮 蔵之元 → 牛深（三和フェリー，约30分钟；年末时刻表要确认）→ 开约45分钟到下田温泉。从下田温泉センター 白鷺館出发骑一圈，95km／+约890m（Garmin 课程「天草西海岸サンセットライン」）：苓北 → 北海岸 → 本渡（约38km，午饭补给）→ 东海岸南下 → 河浦 → 约77km 拐进﨑津集落・﨑津教会（离路线约300m）→ 大江天主堂一带 → 西海岸サンセットライン → 回下田。想看夕阳就11:00–11:30出发。骑完在白鷺館泡温泉（9:00–20:30进场；第4木曜休，12/31是第5个周四照常营业；大年夜可能提早关门，要确认）。",n:"天草（车上，下田温泉或本渡一带）"},
  {d:"D8",c:[[1, "島鉄フェリー 年末年始时刻：7:15 起每 45 分钟一班，末班 17:45"], [0, "打卡：大三東駅（島原北边）"]],dt:"1/1",wk:"五",k:"ride",km:120,lab:"约 120 km",road:1,t:"雲仙 仁田峠 ＋ 島原半島",b:"开约40分钟到鬼池港，坐渡轮到口之津（島鉄フェリー，约30分钟，车 4,000 日元；年末年始 12/29–1/3 时刻：两港同时开船，7:15 起每 45 分钟一班，末班 17:45，共 15 班；建议坐 7:15 或 8:00；口之津港 ☎0957-86-2165，鬼池港 ☎0969-32-1727）。从口之津出发：东海岸北上 → 島原 → 大三東駅 → 仁田峠 → 雲仙温泉（雲仙地獄）→ 小浜 → 西海岸回口之津，整圈约120km以上（估算，没做GPX）。太长就从島原出发，只骑 島原 → 仁田峠 → 小浜 往返。",j:"仁田峠循環道路冻结会封闭 → 只骑島原半島的海边",n:"島原一带（车上）"},
  {d:"D9",c:[[0, "8:00 前从島原出发"], [0, "打卡：島原城、諫早湾干拓堤防道路"]],dt:"1/2",wk:"六",k:"drive",km:650,lab:"650 km",t:"回程 島原 → 岡山",b:"不坐船，开车回去：島原 → R251沿有明海北上 → 諫早 → 長崎道 諫早IC → 鳥栖JCT → 九州道 → 関門橋 → 山陽道，约650km、纯开车约8–9小时，早上8点前出发。顺路打卡：島原城（早上，9:00开门，城下有武家屋敷和「鯉の泳ぐまち」）→ 諫早湾干拓堤防道路（雲仙市吾妻到諫早市高来，横跨海湾约7km的笔直堤防路，开车经过就行）。正月初诣人多，太宰府天満宮这类大神社不去。傍晚在岡山市区泡温泉。",n:"山陽道 吉備SA（上り，车上）；有余力推到新名神 宝塚北SA"},
@@ -187,10 +200,9 @@ const D=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tagOf=x=>{let t="";if(x.k==="drive")t+='<span class="tag t-drive">开车</span>';if(x.alt)t+='<span class="tag t-hike">登山</span>';if(x.km&&x.k!=="drive")t+='<span class="tag t-ride">骑行</span>';if(x.spare)t+='<span class="tag t-spare">备用</span>';return t};
-document.getElementById("days").innerHTML=D.map(x=>`<li class="day"><div class="when"><b>${esc(x.dt)}</b><span>${esc(x.d)} · 周${esc(x.wk)}</span></div><div class="what"><h3>${tagOf(x)}${esc(x.t)}</h3><p>${esc(x.b)}</p>${x.j?`<div class="judge"><b>看路况</b>：${esc(x.j)}</div>`:""}${x.c?`<ul class="chk">${x.c.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("")}</ul>`:""}</div><div class="night"><b>晚上</b>${esc(x.n)}</div></li>`).join("");
+document.getElementById("days").innerHTML=D.map(x=>`<li class="day"><div class="when"><b>${esc(x.dt)}</b><span>${esc(x.d)} · 周${esc(x.wk)}</span></div><div class="what"><h3>${tagOf(x)}${esc(x.t)}</h3>${x.w?`<p class="wx"><b>天气</b>${esc(x.w)}</p>`:""}<p>${esc(x.b)}</p>${x.j?`<div class="judge"><b>看路况</b>：${esc(x.j)}</div>`:""}${x.c?`<ul class="chk">${x.c.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("")}</ul>`:""}</div><div class="night"><b>晚上</b>${esc(x.n)}</div></li>`).join("");
 
 const s=document.getElementById("sky");
-const nm={D1:"やまなみ",D3:"阿蘇イチ",D6:"桜島",D7:"天草",D8:"雲仙"};
 const drawV=W=>{
  const rh=58,H=D.length*rh+6;s.style.height=H+"px";
  const x0=70,gx=x0+6,gw=W-gx-4;
@@ -208,7 +220,7 @@ const drawV=W=>{
    g+=`<line x1="${gx}" x2="${gx+44}" y1="${my}" y2="${my}" stroke="#8a99a8" stroke-width="3" stroke-dasharray="6 5"/><text x="${gx+56}" y="${my+5}" fill="#a9bccd" style="font-size:14px">驾驶 ${x.lab}</text>`;
   }else if(x.km){
    const bl=Math.max(10,x.km/150*Math.min(gw*0.55,200));
-   g+=`<rect x="${gx}" y="${my-9}" width="${bl}" height="18" rx="2" fill="#4fd0dc"/><text x="${gx+bl+10}" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:15px">${nm[x.d]||""}</text><text x="${gx+bl+10}" y="${my+15}" fill="#cfe9ee" style="font-size:13px">${x.lab}${x.road?' · <tspan fill="#ffbf5c">看路况</tspan>':''}</text>`;
+   g+=`<rect x="${gx}" y="${my-9}" width="${bl}" height="18" rx="2" fill="#4fd0dc"/><text x="${gx+bl+10}" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:15px">${x.nm||""}</text><text x="${gx+bl+10}" y="${my+15}" fill="#cfe9ee" style="font-size:13px">${x.lab}${x.road?' · <tspan fill="#ffbf5c">看路况</tspan>':''}</text>`;
   }else if(x.spare){
    g+=`<text x="${gx}" y="${my+5}" fill="#ffbf5c" font-weight="700" style="font-size:15px">${x.sl||"备用日"}</text>`;
   }
@@ -245,7 +257,7 @@ const drawH=()=>{
   }else if(x.km){
    const bh=Math.max(8,x.km/150*rH),bw=Math.min(cw*0.5,34);
    g+=`<rect x="${cx-bw/2}" y="${hz+6}" width="${bw}" height="${bh}" rx="2" fill="#4fd0dc"/><text x="${cx}" y="${hz+6+bh+15}" text-anchor="middle" fill="#cfe9ee">${x.lab||x.km+" km"}</text>`;
-   if(!x.alt){g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${nm[x.d]||""}</text>`}
+   if(!x.alt){g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.nm||""}</text>`}
   }
   if(x.spare)g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#ffbf5c" font-weight="700">${x.sl||"备用日"}</text>`;
   g+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.dt}</text>`;
