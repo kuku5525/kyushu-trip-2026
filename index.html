@@ -46,7 +46,7 @@ h2{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.2;margin:0
 .what h3{font-size:18px;margin:0 0 4px;font-weight:700}
 .what p{margin:0;color:var(--ink)}
 .tag{display:inline-block;font-size:13px;font-weight:500;padding:1px 8px;border-radius:3px;margin-right:6px;color:#fff;vertical-align:2px}
-.t-hike{background:var(--hike)}.t-ride{background:var(--ride)}.t-drive{background:var(--drive)}.t-spare{background:var(--warn)}
+.t-hike{background:var(--hike)}.t-ride{background:var(--ride)}.t-drive{background:var(--drive)}.t-spare{background:var(--warn)}.t-tour{background:#c3a6ff}
 :root[data-theme=dark] .tag,:root:not([data-theme=light]) .tag{color:light-dark(#fff,#0b1420)}
 .judge{margin-top:8px;font-size:14px;background:var(--soft);padding:8px 12px;border-radius:4px}
 .judge b{color:var(--warn)}
@@ -91,12 +91,12 @@ tr.ok td,tr.ok b,tr.ok .night{color:var(--ok)}
       <div class="figs">
         <div><b>3 座</b><span>百名山</span></div>
         <div><b>约239 km</b><span>骑行</span></div>
-        <div><b>12/24–30</b><span>已定</span></div>
-        <div><b>12/31 起</b><span>看天气再定</span></div>
+        <div><b>12/24–1/1</b><span>已定</span></div>
+        <div><b>1/2 起</b><span>看天气再定</span></div>
       </div>
     </div>
     <div class="scroll"><div class="sky" id="sky"></div></div>
-    <div class="legend"><span><i style="background:#ff7a66"></i>登山（山的高度按实际比例）</span><span><i style="background:#4fd0dc"></i>骑行距离</span><span><i style="background:#8a99a8"></i>长途驾驶</span><span><i style="background:#5cc489"></i>已走完</span><span><s>灰色划线</s> ＝ 已作废</span><span>「看路况」＝ 夏胎，当天早上再决定</span></div>
+    <div class="legend"><span><i style="background:#ff7a66"></i>登山（山的高度按实际比例）</span><span><i style="background:#4fd0dc"></i>骑行距离</span><span><i style="background:#c3a6ff"></i>观光</span><span><i style="background:#8a99a8"></i>长途驾驶</span><span><i style="background:#5cc489"></i>已走完</span><span><s>灰色划线</s> ＝ 已作废</span><span>「看路况」＝ 夏胎，当天早上再决定</span></div>
   </div>
 </header>
 
@@ -104,7 +104,7 @@ tr.ok td,tr.ok b,tr.ok .night{color:var(--ok)}
 <section class="band">
   <div class="wrap">
     <h2>每日行程</h2>
-    <p class="lede">绿色是已经走完的，灰色划线是已作废的。12/29–12/30 已定，12/31 以后未定，下面写的是目前的首选，看天气再定；途中也会根据天气随时调整。天气是 tenki.jp 的市区预报，没写发布时间的是 12/22 17:00 发布（格式：最高/最低气温），山上的气温是按海拔估算的。</p>
+    <p class="lede">绿色是已经走完的，灰色划线是已作废的。12/29–1/1 已定（12/31 起是回家路上的观光），1/2 以后未定，下面写的是目前的首选，看天气再定；途中也会根据天气随时调整。天气是 tenki.jp 的市区预报，没写发布时间的是 12/22 17:00 发布（格式：最高/最低气温），山上的气温是按海拔估算的。</p>
     <ol class="days" id="days"></ol>
   </div>
 </section>
@@ -171,14 +171,14 @@ const D=[
  {"d": "D3", "dt": "12/27", "wk": "日", "k": "hike", "alt": 924, "name": "開聞岳", "t": "開聞岳 924 m → えびの高原", "w": "指宿 10/2°C，早上晴间多云，白天多云间晴，降水 20–40%、0mm，北风 2–3m/s（12/25 16:00 发布）", "b": "爬完開聞岳：6.9 km，爬升约 800 m，步速是标准时间的 0.6–0.7 倍。之后开车上えびの高原，路面全程是干的。", "n": "えびの高原（车上）", "c": [[0, "傍晚查えびの高原的冻结情报，决定第二天怎么上韓国岳（巴士 / 出租车 / 走路）；要走路就 7:00 从丸尾出发"], [0, "前一晚看早上的云量和路面，决定看不看日出（备选）"]], "done": 1, "old": "傍晚去城山展望台、天文館吃晚饭，睡桜島SA"},
  {"d": "D4", "dt": "12/28", "wk": "一", "k": "hike", "alt": 1700, "name": "韓国岳", "t": "韓国岳 1,700 m → 阿蘇", "w": "韓国岳山顶 -4～0°C，登山口 -3～0°C，全天多云，10–11 点可能小雪（0 mm），风 3–7m/s（12/27 20:15 登山天气）", "b": "爬完韓国岳（从えびの高原原路往返，路线 4.8 km / +511 m），之后开车到阿蘇，晚上睡道の駅 阿蘇。", "n": "道の駅 阿蘇（车上）", "c": [[0, "开爬前看路面和登山口告示（新燃岳的警戒级别、登山道是否开放）"], [0, "带チェーンスパイク、手套、防风外套"], [0, "提前下载好地图"], [0, "下山挂低挡，桥面和背阴的弯道提前减速"]], "old": "从桜島SA 开到丸尾，坐 8:30 的巴士上えびの高原；没有巴士就坐出租车，或从丸尾走路上山", "done": 1},
  {"d": "D5", "dt": "12/29", "wk": "二", "k": "ride", "km": 120, "lab": "120 km", "nm": "阿蘇いち", "road": 1, "t": "📌固定 阿蘇いち", "w": "阿蘇市区 7/3°C，清晨前可能有零星小雨，白天多云、0mm，降水 20–40%，傍晚转晴，西北西风 2–5m/s（12/28 20:00 发布）。山上（约 1,150 m）全天约 0°C，风约 9m/s（按高度推算）", "b": "10:00 从阿蘇駅前出发（车停道の駅 阿蘇），120 km / +2,355 m，约 7 小时，17:00 前回来（日落 17:18）。草千里、山上広場、根子岳、ミルクロード、大観峰；下吉田線途中（约 25 km）打卡池の窪園地，约 35.5 km 处打卡南阿蘇鉄道 見晴台駅，约 42.8 km 处（高森）打卡上色見熊野座神社。", "j": "9:30 看路面，发白、发亮或大雾 → 等到 11:00 再看。上山途中路面发白或发亮 → 掉头。草千里结冰或封路 → 只骑北侧约 60 km；吉田線封闭 → 约 90 km；预报变差 → 和 12/30 对调", "n": "道の駅 阿蘇（车上）", "c": [[0, "前一晚看最新预报，决定要不要和爬山对调"], [0, "熊本県道：阿蘇吉田線、赤水線、坊中線是否通行"], [0, "14:30 还没到宮地（63 km）→ 走国道57 直接回阿蘇駅"], [0, "15:30 还没到大観峰 → 直接下山，天黑会结冰"], [0, "带前后灯、防风外套、厚手套"]]},
- {"d": "D6", "dt": "12/30", "wk": "三", "k": "hike", "alt": 1592, "name": "阿蘇高岳", "road": 1, "t": "📌固定 阿蘇山（高岳 1,592 m）", "w": "阿蘇市区 10/-4°C，晴，傍晚转阴，白天降水 0–20%，风 1–2m/s（12/28 20:00 发布）。1,500 m 高度：9 点 0°C、几乎没风，15 点 1°C、风 5–6m/s（12/28 15:00 计算值）；清晨地面更冷，登山道可能结冰", "b": "坐 9:40 的巴士从阿蘇駅前上山（单程 1,000 日元），10:15 到阿蘇山上ターミナル。皿山迂回ルート → 南岳 → 中岳 → 高岳 → 高岳東峰 → 原路返回，10.6 km / +705 m，计划 3 小时 15 分（不含休息）。下山坐 13:50 或 14:25 的巴士，末班 16:30。", "j": "巴士因结冰停运 → 不上山，或改到 12/31。12/29 晚上确认山上不结冰，才考虑凌晨 4:30 自己开车上去", "n": "待定（看 12/31 去哪里）", "c": [[0, "12/27 晚上起，看 tenki.jp 阿蘇山页面 1600m 的气温和风速：超过 15m/s 就不去"], [0, "前一天查 aso-volcano.jp 的火口规制（现在是警戒级别 2，砂千里禁止进入）"], [0, "带冰爪、防风外套"], [0, "回程巴士：11:05、11:55、12:40、13:15、13:50、14:25、14:50、15:40、16:30"]]}
+ {"d": "D6", "dt": "12/30", "wk": "三", "k": "hike", "alt": 1592, "name": "阿蘇高岳", "road": 1, "t": "📌固定 阿蘇山（高岳 1,592 m）", "w": "阿蘇市区 10/-4°C，晴，傍晚转阴，白天降水 0–20%，风 1–2m/s（12/28 20:00 发布）。1,500 m 高度：9 点 0°C、几乎没风，15 点 1°C、风 5–6m/s（12/28 15:00 计算值）；清晨地面更冷，登山道可能结冰", "b": "坐 9:40 的巴士从阿蘇駅前上山（单程 1,000 日元），10:15 到阿蘇山上ターミナル。皿山迂回ルート → 南岳 → 中岳 → 高岳 → 高岳東峰 → 原路返回，10.6 km / +705 m，计划 3 小时 15 分（不含休息）。下山坐 13:50 或 14:25 的巴士，末班 16:30。 下山后泡温泉、吃饭，19:00 左右从阿蘇出发上高速，睡在 SA。0:00–4:00 车在高速上，全程 ETC 深夜割引 7 折；31 号 4:00 前不要下高速。", "j": "巴士因结冰停运 → 不上山。12/29 晚上确认山上不结冰，才考虑凌晨 4:30 自己开车上去", "n": "高速 SA（车上）：20:00 左右进熊本IC，开到古賀SA（上り）一带；累了就提前停", "c": [[0, "12/27 晚上起，看 tenki.jp 阿蘇山页面 1600m 的气温和风速：超过 15m/s 就不去"], [0, "前一天查 aso-volcano.jp 的火口规制（现在是警戒级别 2，砂千里禁止进入）"], [0, "带冰爪、防风外套"], [0, "回程巴士：11:05、11:55、12:40、13:15、13:50、14:25、14:50、15:40、16:30"], [0, "ETC 卡插好；早点睡，困了就近进 SA"]]},
+ {"d": "D7", "dt": "12/31", "wk": "四", "k": "tour", "nm": "宮島・广岛", "lab": "观光", "t": "観光 広島：宮島 ＋ 路面电车", "w": "広島 10/4°C，雨时多云，降水 90%、约 17mm，风 2–4m/s（12/28 20:00 发布）", "b": "在 SA 睡醒后出发，中途不下高速。白天宮島・厳島神社，下午到市区坐路面电车，晚上吃广岛お好み焼き。", "tl": [["7:00 左右", "从 SA 出发，约 3 小时"], ["10:00 左右", "大野IC 下高速，到宮島口停车，坐渡轮约 10 分钟"], ["10:30～13:30", "厳島神社（12 月 6:30–17:00，300 日元）、大鳥居、表参道商店街，在岛上吃午饭"], ["15:00 左右", "到広島市区停车，坐路面电车、逛街"], ["晚上", "吃お好み焼き，之后上山陽道往东开约 1 小时多"]], "j": "高速因大雨限速或封闭 → 在 SA 等，不赶路。太累就去掉路面电车", "n": "山陽道 福山SA（上り，车上）", "c": [[0, "带伞和防水的鞋"], [0, "看宮島口停车场有没有空位"], [0, "确认除夕路面电车的末班车"], [0, "确认お好み焼き店除夕开不开门"]]},
+ {"d": "D8", "dt": "1/1", "wk": "五", "k": "tour", "nm": "倉敷", "lab": "观光", "t": "観光 倉敷美観地区 → 鷲羽山", "w": "倉敷 5/4°C，阴转晴，降水 40%、0mm，中午风 8m/s（12/28 20:00 发布）", "b": "睡到自然醒，从福山SA 开约 1 小时到倉敷美観地区，逛运河和白墙老街 2～3 小时。傍晚去鷲羽山看瀬戸大橋和日落。", "j": "风太大或云厚 → 不去鷲羽山，早点到 SA 休息", "n": "山陽道 吉備SA（上り，车上）", "c": [[0, "元旦有些店可能不开，先查好吃饭的地方"], [0, "晚上看新名神、名神（関ヶ原）1/2 的下雪预报"]]}
 ];
-// 12/31 以后的行程，在网页上显示为「未定」。确定后把条目移到上面的 D 里。
+// 1/2 以后的行程，在网页上显示为「未定」。确定后把条目移到上面的 D 里。
 const TBD=[
- {"d": "D7", "dt": "12/31", "wk": "四", "k": "ride", "km": 70, "lab": "70 km", "nm": "雲仙", "road": 1, "t": "雲仙 ＋ 島原半島 → 由布院方向", "w": "島原 9/3°C，晴时多云，西北风 3–4m/s；雲仙市风 5–7m/s", "b": "不坐船，从阿蘇开车绕到島原（熊本IC → 鳥栖JCT → 諫早IC → 島原，约 265 km，约 4–4.5 小时），早上 5:30 左右出发，10 点左右骑雲仙＋島原半島，70 km / +1,247 m，最高 915 m，约 5 小时。骑完往由布院方向开约 3 小时。", "j": "12/30 晚上决定：雲仙结冰 → 不去島原，改骑天草五橋（全程 167 km / +1,102 m，骑到一半折返）", "n": "大分道沿途低处，如玖珠（车上）", "c": [[0, "前一晚查 R57、九州道、長崎道有没有结冰"]]},
- {"d": "D8", "dt": "1/1", "wk": "五", "k": "hike", "alt": 1583, "name": "由布岳", "road": 1, "t": "由布岳 1,583 m", "w": "由布市 9/1°C，上午晴，下午多云有时晴，西风 3–4m/s", "b": "9–10 点从正面登山口（约 780 m）开爬，下山后泡温泉。", "j": "山路结冰 → 不去；天草转晴 → 改骑天草西海岸（95 km / +993 m），从口之津坐船到鬼池", "n": "由布院或別府（车上）", "c": []},
- {"d": "D9", "dt": "1/2", "wk": "六", "k": "drive", "km": 430, "lab": "约430 km", "t": "回程 由布院 → 吉備SA", "w": "由布市 10/0°C，晴时多云", "b": "往回开到山陽道 吉備SA（上り）。", "n": "山陽道 吉備SA（上り，车上）", "c": []},
- {"d": "D10", "dt": "1/3", "wk": "日", "k": "drive", "km": 650, "lab": "650 km", "t": "开车回家", "w": "未查", "b": "约 650 km，正赶上返程高峰，早上 6 点前出发。", "n": "到家", "c": []}
+ {"d": "D9", "dt": "1/2", "wk": "六", "k": "drive", "km": 550, "lab": "约550 km", "t": "姫路城 → 静岡方向", "w": "姫路 7/0°C，晴时多云；静岡 8/2°C，晴（12/28 20:00 发布）。1/2–1/3 寒气最强，滋贺、三重的山区可能下雪", "b": "早上看姫路城，之后往东开约 5 小时。", "j": "新名神、名神下雪 → 夏胎不走，等雪停，或提前到 1/1 晚上开过去", "n": "静岡一带的 SA（车上）", "c": [[0, "确认姫路城 1/2 开不开门"]]},
+ {"d": "D10", "dt": "1/3", "wk": "日", "k": "drive", "km": 200, "lab": "约200 km", "t": "开车回家", "w": "未查", "b": "天晴就顺路看富士山，中午前后到家。返程高峰，早点出发。", "n": "到家", "c": []}
 ];
 // 备份：12/18 版的 12/31–1/3 行程，不显示在网页上。
 const BACKUP_1218=[
@@ -189,7 +189,7 @@ const BACKUP_1218=[
 ];
 D.push(...TBD.map(x=>({...x,tbd:1})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tagOf=x=>{let t=x.done?'<span class="tag t-done">✓ 已走完</span>':x.tbd?'<span class="tag t-spare">未定</span>':"";if(x.k==="drive")t+='<span class="tag t-drive">开车</span>';if(x.alt)t+='<span class="tag t-hike">登山</span>';if(x.km&&x.k!=="drive")t+='<span class="tag t-ride">骑行</span>';if(x.spare)t+='<span class="tag t-spare">备用</span>';return t};
+const tagOf=x=>{let t=x.done?'<span class="tag t-done">✓ 已走完</span>':x.tbd?'<span class="tag t-spare">未定</span>':"";if(x.k==="drive")t+='<span class="tag t-drive">开车</span>';if(x.k==="tour")t+='<span class="tag t-tour">观光</span>';if(x.alt)t+='<span class="tag t-hike">登山</span>';if(x.km&&x.k!=="drive")t+='<span class="tag t-ride">骑行</span>';if(x.spare)t+='<span class="tag t-spare">备用</span>';return t};
 document.getElementById("days").innerHTML=D.map(x=>`<li class="day${x.tbd?" tbd":""}${x.done?" done":""}"><div class="when"><b>${esc(x.dt)}</b><span>${esc(x.d)} · 周${esc(x.wk)}</span></div><div class="what"><h3>${tagOf(x)}${esc(x.t)}</h3>${x.w?`<p class="wx"><b>天气</b>${esc(x.w)}</p>`:""}<p>${esc(x.b)}</p>${x.tl?`<table class="tl"><tbody>${x.tl.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`:""}${x.j?`<div class="judge"><b>看路况</b>：${esc(x.j)}</div>`:""}${x.c?`<ul class="chk">${x.c.map(c=>`<li class="${c[0]?"done":""}">${esc(c[1])}</li>`).join("")}</ul>`:""}${x.old?`<p class="oldp"><span class="tag t-old">已作废</span><s>${esc(x.old)}</s></p>`:""}</div><div class="night"><b>晚上</b>${esc(x.n)}</div></li>`).join("");
 
 const s=document.getElementById("sky");
@@ -207,6 +207,8 @@ const drawV=W=>{
    g+=`<polygon points="${gx},${base} ${cx},${py} ${gx+bw},${base}" fill="#c4473a"/><polygon points="${cx},${py} ${gx+bw},${base} ${cx+bw*0.08},${base}" fill="#8e2d25"/><polygon points="${cx-bw*0.12},${py+h*0.24} ${cx},${py} ${cx+bw*0.12},${py+h*0.24}" fill="#f4f8fb"/>`;
    const tx=gx+Math.max(bw,40)+12;
    g+=`<text x="${tx}" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:15px">${x.name}</text><text x="${tx}" y="${my+15}" fill="#a9bccd" style="font-size:13px">${x.alt.toLocaleString()} m${x.road?' · <tspan fill="#ffbf5c">看路况</tspan>':''}</text>`;
+  }else if(x.k==="tour"){
+   g+=`<circle cx="${gx+9}" cy="${my}" r="8" fill="#c3a6ff"/><text x="${gx+28}" y="${my-2}" fill="#e9f0f6" font-weight="700" style="font-size:15px">${x.nm}</text><text x="${gx+28}" y="${my+15}" fill="#cdbdf0" style="font-size:13px">${x.lab}</text>`;
   }else if(x.k==="drive"){
    g+=`<line x1="${gx}" x2="${gx+44}" y1="${my}" y2="${my}" stroke="#8a99a8" stroke-width="3" stroke-dasharray="6 5"/><text x="${gx+56}" y="${my+5}" fill="#a9bccd" style="font-size:14px">驾驶 ${x.lab}</text>`;
   }else if(x.km){
@@ -245,7 +247,9 @@ const drawH=()=>{
    g+=`<text x="${cx}" y="${py-20}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.name}</text><text x="${cx}" y="${py-5}" text-anchor="middle" fill="#a9bccd">${x.alt.toLocaleString()}</text>`;
    if(x.road&&x.alt)g+=`<text x="${cx}" y="${hz-6}" text-anchor="middle" fill="#ffbf5c" style="font-size:12px;stroke:#0e1b2c">看路况</text>`;
   }
-  if(x.k==="drive"){
+  if(x.k==="tour"){
+   g+=`<text x="${cx}" y="${hz-10}" text-anchor="middle" fill="#e9f0f6" font-weight="700">${x.nm}</text><circle cx="${cx}" cy="${hz+16}" r="8" fill="#c3a6ff"/><text x="${cx}" y="${hz+42}" text-anchor="middle" fill="#cdbdf0">${x.lab}</text>`;
+  }else if(x.k==="drive"){
    g+=`<line x1="${cx-cw*0.4}" x2="${cx+cw*0.4}" y1="${hz+16}" y2="${hz+16}" stroke="#8a99a8" stroke-width="3" stroke-dasharray="6 5"/><text x="${cx}" y="${hz+38}" text-anchor="middle" fill="#a9bccd">${x.lab}</text><text x="${cx}" y="${hz+56}" text-anchor="middle" fill="#6f859b">驾驶</text>`;
   }else if(x.km){
    const bh=Math.max(8,x.km/150*rH),bw=Math.min(cw*0.5,34);
